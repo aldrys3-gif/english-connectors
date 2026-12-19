@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50 English connectors</title>
+<meta name="claude:search" content="Practice app for 50 English connectors (linking words). Each connector shows a short tip, two examples with audio and two fill-in-the-blank sentences. A switch at the top shows optional Spanish translations and explanations. Includes a mixed multiple-choice quiz and saved progress, like a language-learning app or flashcards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1330);--ink:light-dark(#121633,#eef1ff);--mute:light-dark(#555b7a,#a9b0d6);--blue:light-dark(#2340d9,#5f78ff);--sky:light-dark(#e9eeff,#1a2150);--line:light-dark(#d5dcf5,#2a336b);--sun:#ffd23f;--ok:light-dark(#1d7a46,#5fd393);--bad:light-dark(#c42b2b,#ff7b7b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blue);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.hero{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;padding:28px 0 20px}
+.hero h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0;flex:1 1 320px}
+.hero p{margin:8px 0 0;font-size:16px;opacity:.9}
+.prog{flex:0 1 300px}
+.prog b{font-size:40px;line-height:1}
+.bar{height:12px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .3s}
+nav{display:flex;gap:8px;padding-bottom:16px;flex-wrap:wrap}
+nav button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:9px 18px;min-height:44px;font-weight:600}
+nav button[aria-selected=true]{background:var(--sun);color:#121633;border-color:var(--sun)}
+.navrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:16px}
+.navrow nav{padding:0}
+.sw{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;min-height:52px;padding:8px 18px 8px 10px;border-radius:999px;background:var(--blue);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.3);user-select:none}
+main{padding-bottom:100px!important}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw span{width:52px;height:30px;border-radius:15px;background:rgba(255,255,255,.3);position:relative;transition:background .2s;flex:none}
+.sw span::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked+span{background:var(--sun)}
+.sw input:checked+span::after{transform:translateX(22px)}
+.sw input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+body:not(.es-on) .es{display:none!important}
+</style>
+<header>
+ <div class="wrap">
+  <div class="hero">
+   <div style="flex:1 1 320px"><h1>50 connectors to link your ideas in English</h1><p>Read the examples and fill in the blanks.</p></div>
+   <div class="prog"><b id="pn">0</b> / 50 mastered<div class="bar"><i id="pb"></i></div></div>
+  </div>
+  <div class="navrow">
+   <nav role="tablist">
+    <button role="tab" id="t-list" aria-selected="true">Connectors</button>
+    <button role="tab" id="t-quiz" aria-selected="false">Mixed practice</button>
+   </nav>
+  </div>
+ </div>
+</header>
+
+<style>
+main{padding:22px 0 60px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.tools input{flex:1 1 260px;font-size:16px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:44px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font-size:22px;margin:26px 0 10px;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.card{border:2px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.card.done{border-color:var(--ok)}
+.top{display:flex;align-items:center;gap:10px}
+.top h3{margin:0;font-size:24px;flex:1}
+.n{font-size:13px;color:var(--mute)}
+.mean{margin:2px 0 8px;font-weight:600}
+.tip{font-size:14px;color:var(--mute);margin:0 0 10px}
+.ex{background:var(--sky);border-radius:10px;padding:8px 12px;margin:6px 0;display:flex;gap:8px;align-items:start}
+.ex div{flex:1}
+.ex em{display:block;font-style:normal;font-size:14px;color:var(--mute)}
+.say{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:16px}
+.q{margin-top:12px}
+.q p{margin:0 0 4px}
+.q small{display:block;color:var(--mute);font-size:13px}
+.row{display:flex;gap:6px;margin-top:6px}
+.row input{flex:1;font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.row input.ok{border-color:var(--ok)}.row input.bad{border-color:var(--bad)}
+.row button,.btn{border:0;border-radius:8px;padding:8px 14px;min-height:44px;background:var(--ink);color:var(--bg);font-weight:600}
+.ghost{background:transparent!important;color:var(--blue)!important;padding:8px 6px!important}
+.fb{font-size:14px;min-height:1.4em;margin-top:4px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.blank{display:inline-block;min-width:60px;border-bottom:2px solid var(--blue)}
+</style>
+<main class="wrap">
+ <section id="v-list">
+  <div class="tools">
+   <input id="search" type="search" placeholder="Search a connector…" aria-label="Search">
+   <div class="chips" id="chips"></div>
+  </div>
+  <div id="list"></div>
+ </section>
+
+<style>
+#v-quiz{max-width:720px}
+.qbox{border:2px solid var(--line);border-radius:16px;padding:22px}
+.qmeta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+.qs{font-size:clamp(20px,3.5vw,26px);line-height:1.3;margin:14px 0 4px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.opts button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:14px;min-height:56px;font-size:17px;font-weight:600}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.opts button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.big{font-size:48px;font-weight:700;color:var(--blue);margin:0}
+</style>
+ <section id="v-quiz" hidden>
+  <div class="qbox" id="qbox"></div>
+ </section>
+</main>
+
+<label class="sw" title="Show or hide Spanish help"><input type="checkbox" id="es-toggle"><span></span>Spanish help</label>
+<script>
+{
+const D=[
+// [conector, significado, categoría, grupo, consejo, [[ej,trad],[ej,trad]], [[frase,respuestas,trad],[...]]]
+["so","así que · bueno, entonces","Día a día","res","Primero la situación y después el resultado. Al inicio de una pregunta significa «bueno / entonces».",[["It was raining, so we stayed inside.","Estaba lloviendo, así que nos quedamos dentro."],["So, what do you want to do?","Bueno, ¿qué quieres hacer?"]],[["I was hungry, ___ I made a sandwich.","so","Tenía hambre, así que me hice un sándwich."],["The server was down, ___ I restarted it.","so","El servidor estaba caído, así que lo reinicié."]]],
+["also","también","Día a día","add","Va antes del verbo (I also work…), pero después del verbo to be (She is also…).",[["I speak Spanish. I also speak Portuguese.","Hablo español. También hablo portugués."],["She is also a teacher.","Ella también es profesora."]],[["I work from home. I ___ work at the office on Fridays.","also","Trabajo desde casa. También trabajo en la oficina los viernes."],["He is a developer. He is ___ a musician.","also","Es desarrollador. También es músico."]]],
+["too","también (al final)","Día a día","add","Va al final de la frase. Ojo: too (dos o) = también; to (una o) = a / para.",[["I love that movie too.","A mí también me encanta esa película."],["She speaks English too.","Ella también habla inglés."]],[["I want to go ___.","too","Yo también quiero ir."],["My wife likes Dublin, and I like it ___.","too","A mi esposa le gusta Dublín, y a mí también."]]],
+["as well","también / además","Día a día","add","Va al final de la frase. Suena un poco más formal: entrevistas, presentaciones, negocios.",[["I speak Portuguese as well.","También hablo portugués."],["Can I come as well?","¿Puedo ir yo también?"]],[["I have experience with Azure, and with AWS ___ ___.","as well","Tengo experiencia con Azure, y también con AWS. (dos palabras)"],["We need to update the firewall ___ ___.","as well","También tenemos que actualizar el firewall. (dos palabras)"]]],
+["to","para (+ verbo)","Día a día","pur","Para decir por qué haces algo: to + verbo. Nunca «for + verbo».",[["I'm learning English to get a better job.","Estoy aprendiendo inglés para conseguir un mejor trabajo."],["She called to ask me a question.","Me llamó para hacerme una pregunta."]],[["I went to the store ___ buy milk.","to","Fui a la tienda para comprar leche."],["I use Ansible ___ automate my servers.","to","Uso Ansible para automatizar mis servidores."]]],
+["so that","para que","Día a día","pur","Después va sujeto + verbo: so that you can…",[["I'm speaking slowly so that you can understand me.","Hablo despacio para que puedas entenderme."],["Write it down so that you don't forget.","Apúntalo para que no se te olvide."]],[["I'm learning English ___ ___ I can get a better job.","so that","Aprendo inglés para que pueda conseguir un mejor trabajo."],["Take notes ___ ___ you remember the commands.","so that","Toma notas para que recuerdes los comandos."]]],
+["both … and","tanto … como","Día a día","add","Une dos cosas con algo en común. Pronuncia la th: lengua entre los dientes y sopla: «both», no «bot».",[["I speak both English and Spanish.","Hablo tanto inglés como español."],["Both my brother and my sister live abroad.","Tanto mi hermano como mi hermana viven en el extranjero."]],[["I like ___ Docker and Kubernetes.","both","Me gustan tanto Docker como Kubernetes."],["Both my wife ___ I live in Dublin.","and","Tanto mi esposa como yo vivimos en Dublín."]]],
+["either … or","o … o","Día a día","alt","Para elegir entre dos opciones. Se pronuncia «íder» o «áider»; las dos son correctas.",[["We can either stay home or go out.","Podemos quedarnos en casa o salir."],["You can pay either by card or in cash.","Puedes pagar con tarjeta o en efectivo."]],[["We can ___ walk or take the bus.","either","Podemos caminar o tomar el bus."],["She wants to study either medicine ___ biology.","or","Quiere estudiar o medicina o biología."]]],
+["because of","por / debido a","Día a día","cau","Después va un sustantivo, nunca un verbo. Con verbo se usa because: because I was studying.",[["I was late because of traffic.","Llegué tarde por el tráfico."],["The flight was delayed because of the weather.","El vuelo se atrasó por el clima."]],[["We stayed home ___ ___ the rain.","because of","Nos quedamos en casa por la lluvia."],["The website went down ___ ___ a DNS error.","because of","La web se cayó por un error de DNS."]]],
+["that's why","por eso","Día a día","res","Orden contrario a because: primero la razón, después el resultado. I didn't sleep. That's why I'm tired.",[["I didn't sleep well, that's why I'm tired.","No dormí bien, por eso estoy cansado."],["She lived in Mexico for 10 years. That's why her Spanish is so good.","Vivió 10 años en México, por eso habla tan bien español."]],[["I missed the bus. ___ ___ I was late.",["that's why","thats why"],"Perdí el bus. Por eso llegué tarde."],["He practises every day. ___ ___ his English is improving.",["that's why","thats why"],"Practica cada día. Por eso su inglés está mejorando."]]],
+["like","como (para dar ejemplos)","Día a día","exa","No solo es «gustar». Como conector introduce ejemplos. Es más común que such as en conversación.",[["I like big cities like Madrid and London.","Me gustan las ciudades grandes como Madrid y Londres."],["There are many ways to practise English, like watching TV or listening to podcasts.","Hay muchas formas de practicar inglés, como ver la tele o escuchar pódcasts."]],[["I enjoy outdoor sports ___ hiking and cycling.",["like","such as"],"Me gustan los deportes al aire libre como el senderismo y el ciclismo."],["I use tools ___ Docker and Ansible every day.",["like","such as"],"Uso herramientas como Docker y Ansible a diario."]]],
+["especially","especialmente / sobre todo","Día a día","exa","Destaca una cosa entre varias. Acento en la segunda sílaba: es-PE-cially.",[["I like desserts, especially chocolate.","Me gustan los postres, sobre todo el chocolate."],["She enjoys sports, especially tennis.","Le gustan los deportes, especialmente el tenis."]],[["I love Irish food, ___ the soup.","especially","Me encanta la comida irlandesa, sobre todo la sopa."],["I like working at night, ___ when it's quiet.","especially","Me gusta trabajar de noche, especialmente cuando hay silencio."]]],
+["actually","en realidad / de hecho","Día a día","cla","Error típico: actually NO es «actualmente». Actualmente = currently.",[["I thought she was American, but she is actually Canadian.","Pensaba que era estadounidense, pero en realidad es canadiense."],["I'm not tired. Actually, I have a lot of energy.","No estoy cansado. De hecho, tengo mucha energía."]],[["I thought it was a network problem, but it was ___ a DNS issue.","actually","Pensé que era un problema de red, pero en realidad era de DNS."],["It looks hard, but it's ___ very easy.","actually","Parece difícil, pero en realidad es muy fácil."]]],
+["in other words","en otras palabras","Día a día","cla","Más formal. En conversación informal suele sonar sarcástico.",[["He doesn't have enough experience. In other words, he's not ready for the job.","No tiene suficiente experiencia. En otras palabras, no está preparado."],["The flight has been cancelled. In other words, we're not leaving today.","El vuelo ha sido cancelado. En otras palabras, no nos vamos hoy."]],[["The server has no backups. ___ ___ ___, we could lose everything.","in other words","El servidor no tiene copias. En otras palabras, podemos perderlo todo."],["He's always «too busy» to call. ___ ___ ___, he's not interested.","in other words","Siempre está «muy ocupado» para llamar. En otras palabras, no le interesa."]]],
+["I mean","quiero decir / bueno","Día a día","cla","Aclara lo que acabas de decir o muestra duda. Más informal y natural que in other words.",[["She's not a bad person. I mean, she's just very direct.","No es mala persona. Simplemente es muy directa."],["I mean, we could try, but I don't know if it's worth it.","Bueno, podríamos intentarlo, pero no sé si vale la pena."]],[["The movie was okay. ___ ___, it wasn't bad, but it was long.","i mean","La peli estuvo bien. Quiero decir, no estuvo mal, pero fue larga."],["I'm not angry. ___ ___, I'm just a little tired.","i mean","No estoy enfadado. Bueno, solo estoy un poco cansado."]]],
+["well","bueno… (para pensar o suavizar)","Día a día","cla","Te da un segundo para pensar o suaviza una opinión.",[["Did you like the movie? Well, it was okay.","¿Te gustó la peli? Bueno, estuvo bien."],["Well, I'm not sure I agree.","Bueno, no sé si estoy de acuerdo."]],[["Are you coming tomorrow? ___, I don't know yet.","well","¿Vienes mañana? Bueno, todavía no lo sé."],["___, I think there's a better way to do it.","well","Bueno, creo que hay una manera mejor de hacerlo."]]],
+["by the way","por cierto","Día a día","top","Para cambiar un poco de tema. Se dice todo unido: «bai-de-uéi».",[["By the way, how's your sister?","Por cierto, ¿cómo está tu hermana?"],["By the way, how's your new job?","Por cierto, ¿qué tal tu nuevo trabajo?"]],[["___ ___ ___, did you call the landlord?","by the way","Por cierto, ¿llamaste al casero?"],["Great meeting! ___ ___ ___, are you free on Friday?","by the way","¡Buena reunión! Por cierto, ¿estás libre el viernes?"]]],
+["anyway","en fin · de todas formas","Día a día","top","Retoma la conversación o pasa a otra cosa. Al final de la frase: «de todas formas».",[["Well, we'll see what happens. Anyway, what are you doing tomorrow?","Bueno, ya veremos. En fin, ¿qué haces mañana?"],["It was raining, but we went anyway.","Estaba lloviendo, pero fuimos de todas formas."]],[["The tickets were expensive, but we bought them ___.","anyway","Las entradas eran caras, pero las compramos de todas formas."],["___, let's get back to work.","anyway","En fin, volvamos al trabajo."]]],
+["instead (of)","en vez de eso · en vez de","Día a día","alt","Instead solo = en vez de eso. Instead of + sustantivo o verbo-ing = en vez de.",[["I was going to order food, but instead I cooked at home.","Iba a pedir comida, pero en vez de eso cociné en casa."],["I had tea instead of coffee.","Tomé té en vez de café."]],[["We stayed home ___ of going out.","instead","Nos quedamos en casa en vez de salir."],["I didn't take the bus. I walked ___.","instead","No tomé el bus. En vez de eso, caminé."]]],
+["at least","al menos","Día a día","con","Destaca lo positivo de una situación no ideal. Rápido suena «a-least», la t casi desaparece.",[["We arrived late, but at least we saw the end of the show.","Llegamos tarde, pero al menos vimos el final."],["The hotel was expensive, but at least it was in a good location.","El hotel era caro, pero al menos estaba bien ubicado."]],[["The job is hard, but ___ ___ the salary is good.","at least","El trabajo es duro, pero al menos el sueldo es bueno."],["It's raining, but ___ ___ it's not cold.","at least","Está lloviendo, pero al menos no hace frío."]]],
+["even though","aunque / a pesar de que","Día a día","con","Algo pasa a pesar de una situación real. Puede ir al principio o en medio.",[["Even though I was tired, I went out.","Aunque estaba cansado, salí."],["We went for a walk even though it was raining.","Salimos a pasear aunque estaba lloviendo."]],[["I went to work ___ ___ I was sick.","even though","Fui a trabajar aunque estaba enfermo."],["___ ___ it was expensive, we bought it.","even though","Aunque era caro, lo compramos."]]],
+["though","eso sí / aunque","Día a día","con","En conversación va al final: «The food was good, though.» Al principio es más formal (although).",[["The restaurant was expensive. The food was amazing, though.","El restaurante era caro. Eso sí, la comida estaba buenísima."],["I didn't really like the movie. The ending was good, though.","No me gustó mucho la peli. Eso sí, el final estuvo bien."]],[["The hotel was small. It was really comfortable, ___.","though","El hotel era pequeño. Eso sí, era muy cómodo."],["The exam was hard. I passed, ___.","though","El examen fue difícil. Eso sí, aprobé."]]],
+["since","ya que / como · desde","Día a día","cau","Alternativa a because. También significa «desde»: since 2020.",[["Since you're here, can you help me?","Ya que estás aquí, ¿me ayudas?"],["I've lived here since 2020.","Vivo aquí desde 2020."]],[["___ it's getting late, we should leave.","since","Como se está haciendo tarde, deberíamos irnos."],["I've been studying English ___ September.","since","Estudio inglés desde septiembre."]]],
+["after all","al fin y al cabo","Día a día","cau","Explica por qué algo tiene sentido o justifica una decisión.",[["I think I'm gonna go. After all, it's a great opportunity.","Creo que voy a ir. Al fin y al cabo, es una gran oportunidad."],["Don't be too hard on yourself. After all, everyone makes mistakes.","No seas tan duro contigo. Al fin y al cabo, todos cometemos errores."]],[["Let's give him a chance. ___ ___, he's new here.","after all","Démosle una oportunidad. Al fin y al cabo, es nuevo."],["I'll accept the job. ___ ___, it's in my field.","after all","Aceptaré el trabajo. Al fin y al cabo, es de lo mío."]]],
+["first","primero","Orden y tiempo","seq","Para procesos, instrucciones, planes e historias.",[["First, wash your hands.","Primero, lávate las manos."],["First I woke up, then I made coffee.","Primero me desperté, luego me hice un café."]],[["___, open the terminal. Then, type the command.","first","Primero, abre la terminal. Luego, escribe el comando."],["___ we need to go to the store.","first","Primero tenemos que ir a la tienda."]]],
+["before that","antes de eso","Orden y tiempo","seq","Habla de algo que pasó antes de la acción que acabas de mencionar.",[["I went to work. Before that, I took my dog to the park.","Fui al trabajo. Antes de eso, llevé al perro al parque."],["We went on a trip to Spain. Before that, we went to Japan.","Viajamos a España. Antes de eso, fuimos a Japón."]],[["I moved to Dublin in 2026. ___ ___, I lived in Spain.","before that","Me mudé a Dublín en 2026. Antes de eso, vivía en España."],["I had lunch at 2. ___ ___, I went to the gym.","before that","Comí a las 2. Antes de eso, fui al gimnasio."]]],
+["then","luego / después","Orden y tiempo","seq","El más usado para contar qué pasa después.",[["I finished work, then I went to the gym.","Terminé de trabajar, luego fui al gimnasio."],["First we had dinner, then we went for a walk.","Primero cenamos, luego fuimos a pasear."]],[["First I made coffee, ___ I checked my email.",["then","after that"],"Primero hice café, luego revisé el correo."],["Install the package, ___ restart the service.",["then","next"],"Instala el paquete y luego reinicia el servicio."]]],
+["next","a continuación","Orden y tiempo","seq","Sobre todo en instrucciones escritas: recetas, manuales, formularios.",[["First, cut the vegetables. Next, cook them for 10 minutes.","Primero corta las verduras. A continuación, cocínalas 10 minutos."],["First, enter your email address. Next, create a password.","Primero, introduce tu correo. A continuación, crea una contraseña."]],[["First, add the flour. ___, add the eggs.",["next","then"],"Primero añade la harina. A continuación, los huevos."],["First, log in. ___, click on Settings.",["next","then"],"Primero inicia sesión. A continuación, haz clic en Ajustes."]]],
+["after that","después de eso","Orden y tiempo","seq","Otra forma muy común de contar lo que pasa después.",[["I went to the gym. After that, I went to work.","Fui al gimnasio. Después, fui a trabajar."],["First we had dinner. After that, we watched a movie.","Primero cenamos. Después de eso, vimos una peli."]],[["We visited the museum. ___ ___, we had lunch.","after that","Visitamos el museo. Después de eso, comimos."],["I finished the report. ___ ___, I went home.","after that","Terminé el informe. Después, me fui a casa."]]],
+["finally","finalmente / por último","Orden y tiempo","seq","El último paso. La i suena abierta: «fái-na-li».",[["First we had dinner, then we watched a movie. Finally, we went home.","Cenamos, vimos una peli y por último fuimos a casa."],["Finally, add the sauce.","Por último, añade la salsa."]],[["First, back up the data. Then, update the system. ___, reboot.","finally","Primero haz copia, luego actualiza. Por último, reinicia."],["After two hours, the train ___ arrived.","finally","Después de dos horas, el tren por fin llegó."]]],
+["when","cuando","Orden y tiempo","tim","Para hablar del futuro, después de when va presente: when I get home, NO when I will get home.",[["I was tired when I got home.","Estaba cansado cuando llegué a casa."],["Text me when you get home.","Escríbeme cuando llegues a casa."]],[["Call me ___ you finish.","when","Llámame cuando termines."],["I'll call you when I ___ home. (get)","get","Te llamo cuando llegue a casa. (sin will)"]]],
+["while","mientras","Orden y tiempo","tim","Dos cosas que pasan al mismo tiempo.",[["I listen to music while I work.","Escucho música mientras trabajo."],["She was cooking while I was cleaning.","Ella cocinaba mientras yo limpiaba."]],[["I listen to podcasts ___ I drive.","while","Escucho pódcasts mientras conduzco."],["He called ___ I was in the shower.","while","Llamó mientras yo estaba en la ducha."]]],
+["until / till","hasta (que)","Orden y tiempo","tim","Till es la forma corta, muy usada al hablar.",[["I worked until 6.","Trabajé hasta las 6."],["I'll stay here till you come back.","Me quedaré aquí hasta que vuelvas."]],[["Wait here ___ I come back.",["until","till"],"Espera aquí hasta que vuelva."],["The shop is open ___ 9 pm.",["until","till"],"La tienda abre hasta las 9."]]],
+["as soon as","en cuanto / tan pronto como","Orden y tiempo","tim","Igual que con when: para el futuro, presente después. as soon as I finish.",[["I'll call you as soon as I get home.","Te llamaré en cuanto llegue a casa."],["We started eating as soon as she got home.","Empezamos a comer en cuanto llegó."]],[["I'll send you the file ___ ___ ___ I finish.","as soon as","Te mando el archivo en cuanto termine."],["I'll text you as soon as I ___. (land)","land","Te escribo en cuanto aterrice. (sin will)"]]],
+["at the same time","al mismo tiempo · a la vez","Orden y tiempo","con","Literal, o (más común) para unir dos ideas que parecen opuestas.",[["I'm excited, but at the same time, I'm nervous.","Estoy ilusionado, pero a la vez nervioso."],["I want to go, but at the same time, I don't know if I can afford it.","Quiero ir, pero al mismo tiempo no sé si me lo puedo permitir."]],[["I'm happy to leave, but ___ ___ ___ ___, I'll miss my friends.","at the same time","Me alegra irme, pero a la vez echaré de menos a mis amigos."],["I was cooking and talking on the phone ___ ___ ___ ___.","at the same time","Cocinaba y hablaba por teléfono al mismo tiempo."]]],
+["in the end","al final (resultado)","Orden y tiempo","seq","In the end = cómo terminó una situación. At the end of + algo = el final de una peli, una calle, un día. NO son lo mismo.",[["We wanted to go out, but in the end we stayed home.","Queríamos salir, pero al final nos quedamos en casa."],["At the end of the movie, everybody cried.","Al final de la película, todos lloraron."]],[["It was difficult, but ___ ___ ___ everything worked out.","in the end","Fue difícil, pero al final todo salió bien."],["The bathroom is ___ the end of the hall.","at","El baño está al final del pasillo. (¿in o at?)"]]],
+["plus","además / aparte","Añadir y explicar","add","Bastante informal.",[["The apartment is cheap, plus it's close to work.","El piso es barato, además está cerca del trabajo."],["I don't want to go out, plus I'm tired.","No quiero salir, aparte estoy cansado."]],[["This laptop is light, ___ the battery lasts all day.","plus","Este portátil es ligero, además la batería dura todo el día."],["I don't want to drive, ___ I don't have a car.","plus","No quiero conducir, aparte no tengo coche."]]],
+["first of all","antes que nada / para empezar","Añadir y explicar","seq","Primer punto importante. En discusiones, suena firme para corregir a alguien.",[["First of all, thank you for coming.","Antes que nada, gracias por venir."],["First of all, I never said that.","Para empezar, yo nunca dije eso."]],[["___ ___ ___, thank you for the opportunity.","first of all","Antes que nada, gracias por la oportunidad."],["___ ___ ___, that's not what happened!","first of all","¡Para empezar, eso no fue lo que pasó!"]]],
+["such as","como / por ejemplo","Añadir y explicar","exa","Un poco más formal que like. Ideal en entrevistas y CV.",[["There are many ways to practise English, such as listening to podcasts and watching movies.","Hay muchas formas de practicar inglés, como escuchar pódcasts y ver pelis."],["I have worked with platforms such as Azure and VMware.","He trabajado con plataformas como Azure y VMware."]],[["I have experience with cloud platforms ___ ___ Azure and AWS.","such as","Tengo experiencia con plataformas cloud como Azure y AWS."],["The company offers benefits ___ ___ health insurance.","such as","La empresa ofrece beneficios como seguro médico."]]],
+["in fact","de hecho / en realidad","Añadir y explicar","add","Añade algo que refuerza lo que acabas de decir.",[["She is really experienced. In fact, she has more than 10 years of experience.","Tiene mucha experiencia. De hecho, más de 10 años."],["I thought the exam would be difficult, but in fact, it was pretty easy.","Pensé que el examen sería difícil, pero en realidad fue fácil."]],[["I love Dublin. ___ ___, I want to stay here forever.","in fact","Me encanta Dublín. De hecho, quiero quedarme para siempre."],["He's not lazy. ___ ___, he works 10 hours a day.","in fact","No es vago. De hecho, trabaja 10 horas al día."]]],
+["besides","además (otra razón)","Añadir y explicar","add","Añade una razón que apoya tu decisión.",[["I don't want to go out. Besides, I'm really tired.","No quiero salir. Además, estoy muy cansado."],["I don't want that job. Besides, the salary isn't very good.","No quiero ese trabajo. Además, el sueldo no es muy bueno."]],[["I don't want to drive. ___, parking is expensive.","besides","No quiero conducir. Además, aparcar es caro."],["It's too late to go. ___, it's raining.","besides","Es muy tarde para ir. Además, está lloviendo."]]],
+["on top of that","encima / además de eso","Añadir y explicar","add","Sobre todo cuando una situación va empeorando, aunque vale también para cosas buenas.",[["I was late for work, and on top of that, I forgot my phone.","Llegué tarde y encima se me olvidó el móvil."],["She's really talented, and on top of that, she's super friendly.","Tiene mucho talento y, además, es muy simpática."]],[["I missed the bus, and ___ ___ ___ ___, it started raining.","on top of that","Perdí el bus y encima empezó a llover."],["The hotel was expensive and, ___ ___ ___ ___, the service was terrible.","on top of that","El hotel era caro y encima el servicio era horrible."]]],
+["not to mention","por no hablar de","Añadir y explicar","add","Añade algo aún más fuerte, negativo o positivo.",[["The apartment is really expensive, not to mention how small it is.","El piso es carísimo, por no hablar de lo pequeño que es."],["The job pays well, not to mention you can work from home.","El trabajo paga bien, por no mencionar que puedes teletrabajar."]],[["The trip was exhausting, ___ ___ ___ expensive.","not to mention","El viaje fue agotador, por no hablar de lo caro."],["Dublin is beautiful, ___ ___ ___ the friendly people.","not to mention","Dublín es preciosa, por no hablar de la gente amable."]]],
+["otherwise","si no / de lo contrario","Condiciones","cnd","Lo que pasará si no haces lo que acabas de decir.",[["Hurry up, otherwise we'll be late.","Date prisa, si no llegaremos tarde."],["You need to study, otherwise you won't pass.","Tienes que estudiar, si no no aprobarás."]],[["Save your work, ___ you'll lose it.",["otherwise","or else"],"Guarda tu trabajo, si no lo perderás."],["Bring an umbrella, ___ you'll get wet.",["otherwise","or else"],"Lleva paraguas, si no te mojarás."]]],
+["even if","aunque / incluso si","Condiciones","cnd","Para situaciones hipotéticas: lo harás pase lo que pase. (Even though = algo real.)",[["I'm going out even if it rains.","Voy a salir aunque llueva."],["I'll support you even if I don't agree with you.","Te apoyaré aunque no esté de acuerdo."]],[["I'll finish the project ___ ___ it takes all night.","even if","Terminaré el proyecto aunque me lleve toda la noche."],["___ ___ you don't win, you'll learn a lot.","even if","Aunque no ganes, aprenderás mucho."]]],
+["unless","a menos que / a no ser que","Condiciones","cnd","Equivale a «if … not», pero sin poner not.",[["I'm not going out unless you come with me.","No salgo a menos que vengas conmigo."],["We won't make it on time unless we leave now.","No llegaremos a tiempo a menos que salgamos ya."]],[["You can't enter ___ you have a ticket.","unless","No puedes entrar a menos que tengas entrada."],["I'll be there at 9, ___ the bus is late.","unless","Estaré allí a las 9, a no ser que el bus se retrase."]]],
+["as long as","siempre que · todo el tiempo que","Condiciones","cnd","Condición (siempre que) o duración (todo el tiempo que quieras).",[["You can come as long as you let me know before.","Puedes venir siempre que me avises antes."],["You can stay as long as you want.","Puedes quedarte todo el tiempo que quieras."]],[["I don't mind where we eat ___ ___ ___ the food is good.","as long as","Me da igual dónde comamos siempre que la comida esté buena."],["You can use my car ___ ___ ___ you fill the tank.","as long as","Puedes usar mi coche siempre que llenes el depósito."]]],
+["in case","por si / por si acaso","Condiciones","cnd","Precaución ahora. Diferencia: in case it rains = lo llevo ya; if it rains = lo llevo solo si llueve.",[["Take a jacket in case it gets cold.","Lleva chaqueta por si hace frío."],["I'll bring some cash in case they don't accept cards.","Llevaré efectivo por si no aceptan tarjeta."]],[["I'll take an umbrella ___ ___ it rains.","in case","Me llevo paraguas por si llueve."],["Write down my number ___ ___ you need help.","in case","Apunta mi número por si necesitas ayuda."]]],
+["what if","¿y si…?","Condiciones","cnd","Para sugerir algo o para preocupaciones.",[["What if we leave tomorrow?","¿Y si nos vamos mañana?"],["What if I don't get the job?","¿Y si no consigo el trabajo?"]],[["___ ___ we try a different restaurant?","what if","¿Y si probamos otro restaurante?"],["___ ___ the backup fails?","what if","¿Y si falla la copia de seguridad?"]]],
+["or else","o si no","Condiciones","cnd","Como otherwise, pero puede sonar a amenaza o advertencia. Cuidado con el tono.",[["Hurry up, or else we'll be late.","Date prisa, o si no llegaremos tarde."],["Wear a jacket, or else you'll be cold.","Ponte chaqueta, o si no tendrás frío."]],[["Turn off the music, ___ ___ the neighbours will complain.",["or else","otherwise"],"Apaga la música, o si no los vecinos se quejarán."],["Give me my phone back, ___ ___ I'll tell the teacher!",["or else","otherwise"],"¡Devuélveme el móvil o se lo digo a la profe!"]]]
+];
+const EN=["Situation first, then the result. At the start of a question it means «well, then».","Goes before the main verb (I also work), but after «to be» (She is also…).","Goes at the end of the sentence. Don't confuse «too» (also) with «to».","Goes at the end of the sentence. Sounds a bit more formal: interviews, meetings, business.","to + verb explains why you do something. Never «for + verb».","Followed by subject + verb: so that you can…","Joins two things that have something in common. Put your tongue between your teeth for the «th».","Choose between two options. Two correct pronunciations: «ee-ther» or «eye-ther».","Followed by a noun, never a verb. With a verb, use «because».","Reason first, then the result: the opposite order of «because».","As a connector it introduces examples. More common than «such as» in conversation.","Highlights one thing among several. Stress the second syllable: es-PE-cially.","Corrects or clarifies an idea. It does NOT mean «currently».","Says the same idea in a different way. Formal; in casual speech it often sounds sarcastic.","Clarifies what you just said, or shows doubt. Informal and natural.","Gives you a second to think, or softens an opinion.","Changes the topic a little. Said quickly, as one unit.","Goes back to a topic or moves on. At the end of a sentence it means «in any case».","«instead» alone = in place of that. «instead of» + noun or -ing verb.","Finds the positive side of a bad situation. In fast speech the t almost disappears.","Something happens despite a real situation. Use it at the start or in the middle.","In conversation it goes at the end: «The food was good, though.»","Similar to «because». It also means «from a point in time»: since 2020.","Explains why something makes sense or justifies a decision.","For steps, instructions, plans and stories.","Something that happened before the action you just mentioned.","The most common way to say what happens next.","Mostly used in written instructions: recipes, manuals, forms.","Another very common way to tell what happens later.","The last step. After waiting, it also means «at last».","For the future, use the present after «when»: when I get home (not «will get»).","Two things happening at the same time.","«till» is the short form, very common in speech.","Like «when»: present tense for the future. as soon as I finish.","Literal, or (more often) to join two ideas that seem opposite.","«in the end» = how a situation finished. «at the end of» + a thing (a movie, a street). Not the same!","Adds information. Quite informal.","Your first important point. In an argument it sounds firm.","Gives examples. A bit more formal than «like»: great for interviews and CVs.","Adds something that makes your point stronger.","Adds an extra reason that supports your decision.","Usually when things get worse, but it works for good things too.","Adds something even stronger, positive or negative.","What will happen if you don't do what you just said.","Hypothetical: you'll do it no matter what. («even though» = something real.)","Means «if … not», without using «not».","A condition (only if), or a duration (as long as you want).","A precaution now. «in case it rains» = I take it now; «if it rains» = only if it rains.","For suggestions or worries.","Like «otherwise», but it can sound like a threat. Watch your tone."];
+const CATS=["Todos","Día a día","Orden y tiempo","Añadir y explicar","Condiciones"];
+const CN={"Todos":"All","Día a día":"Everyday","Orden y tiempo":"Sequence & time","Añadir y explicar":"Adding & explaining","Condiciones":"Conditions"};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().replace(/[’`´]/g,"'").replace(/[.,!?¡¿]/g,'').replace(/\s+/g,' ').trim();
+const ans=a=>Array.isArray(a)?a:[a];
+let S={};try{S=JSON.parse(localStorage.getItem('conectores-v1')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('conectores-v1',JSON.stringify(S))}catch(e){}};
+const done=i=>S[i+'-0']&&S[i+'-1'];
+function prog(){const n=D.filter((_,i)=>done(i)).length;$('pn').textContent=n;$('pb').style.width=(n/D.length*100)+'%'}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+let cat='Todos',q='';
+$('chips').innerHTML=CATS.map(c=>`<button aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(CN[c])}</button>`).join('');
+const tg=$('es-toggle');
+let esOn=false;try{esOn=localStorage.getItem('conectores-es')==='1'}catch(e){}
+const setEs=v=>{esOn=v;tg.checked=v;document.body.classList.toggle('es-on',v);try{localStorage.setItem('conectores-es',v?'1':'0')}catch(e){}};
+setEs(esOn);tg.addEventListener('change',()=>setEs(tg.checked));
+function card(d,i){
+ const [c,m,,,tip,ex,qs]=d;
+ return `<article class="card${done(i)?' done':''}" id="c${i}">
+ <div class="top"><h3>${esc(c)}</h3><span class="n">${i+1}/50</span></div>
+ <p class="tip" style="color:var(--ink)">${esc(EN[i])}</p>
+ <div class="es"><p class="mean">${esc(m)}</p><p class="tip">${esc(tip)}</p></div>
+ ${ex.map(e=>`<div class="ex"><div>${esc(e[0])}<em class="es">${esc(e[1])}</em></div></div>`).join('')}
+ ${qs.map((x,k)=>`<div class="q"><p>${k+1}. ${esc(x[0]).replace(/___/g,'<span class="blank"></span>')}</p><small class="es">${esc(x[2])}</small>
+ <form class="row" data-i="${i}" data-k="${k}"><input id="a${i}-${k}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer ${k+1}" class="${S[i+'-'+k]?'ok':''}"><button>Check</button></form>
+ <div class="fb" id="f${i}-${k}"></div><button class="btn ghost" data-show="${i}-${k}">Show answer</button></div>`).join('')}
+ </article>`}
+function render(){
+ const f=norm(q);let h='';
+ for(const c of CATS.slice(1)){
+  if(cat!=='Todos'&&cat!==c)continue;
+  const items=D.map((d,i)=>[d,i]).filter(([d,i])=>d[2]===c&&(!f||norm(d[0]+' '+EN[i]+' '+d[1]).includes(f)));
+  if(items.length)h+=`<h2>${esc(CN[c])}</h2><div class="grid">${items.map(([d,i])=>card(d,i)).join('')}</div>`;
+ }
+ $('list').innerHTML=h||'<p>No results.</p>';
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$('chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('search').addEventListener('input',e=>{q=e.target.value;render()});
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-say]');if(s)speak(s.dataset.say);
+ const v=e.target.closest('[data-show]');if(v){const [i,k]=v.dataset.show.split('-');const x=D[i][6][k];$('f'+i+'-'+k).className='fb';$('f'+i+'-'+k).textContent='Answer: '+ans(x[1]).join(' / ')}
+});
+$('list').addEventListener('submit',e=>{
+ e.preventDefault();const fm=e.target,i=+fm.dataset.i,k=+fm.dataset.k,x=D[i][6][k],inp=$('a'+i+'-'+k),fb=$('f'+i+'-'+k);
+ const ok=ans(x[1]).some(a=>norm(a)===norm(inp.value));
+ inp.className=ok?'ok':'bad';fb.className='fb '+(ok?'ok':'bad');
+ if(ok){fb.textContent='Correct! ';S[i+'-'+k]=1;save();prog();if(done(i))$('c'+i).classList.add('done')}
+ else fb.textContent='Not quite. Read the tip and try again.';
+});
+// Quiz
+const key=c=>norm(c).split(' / ')[0].replace(/ \(of\)| … .*/,'');
+const POOL=[];D.forEach((d,i)=>d[6].forEach(x=>{if(norm(ans(x[1])[0])===key(d[0]))POOL.push({i,s:x[0],a:ans(x[1])[0],t:x[2]})}));
+const shuf=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
+let Q=null;
+function newQuiz(){Q={list:shuf(POOL).slice(0,10),n:0,score:0,answered:false};drawQ()}
+function drawQ(){
+ const b=$('qbox');
+ if(Q.n>=Q.list.length){b.innerHTML=`<p class="big">${Q.score}/10</p><p>${Q.score>=8?'Great job! You know them well.':Q.score>=5?'Good progress. Review the ones you missed.':'Review the connectors list and try again.'}</p><button class="btn" id="again">Play again</button>`;$('again').onclick=newQuiz;return}
+ const it=Q.list[Q.n],g=D[it.i][3];
+ const others=shuf(D.filter(d=>d[3]!==g)).slice(0,3).map(d=>key(d[0]));
+ const opts=shuf([norm(it.a),...others]);
+ Q.answered=false;
+ b.innerHTML=`<div class="qmeta"><span>Question ${Q.n+1} of 10</span><span>Score: ${Q.score}</span></div>
+ <p class="qs">${esc(it.s).replace(/(___ ?)+/g,'<span class="blank"></span> ')}</p><small class="es" style="color:var(--mute)">${esc(it.t)}</small>
+ <div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+ <p class="fb" id="qfb"></p><button class="btn" id="qnext" hidden>Next</button>`;
+ b.querySelector('.opts').onclick=e=>{const o=e.target.closest('button');if(!o||Q.answered)return;Q.answered=true;
+  const ok=o.dataset.o===norm(it.a);if(ok)Q.score++;
+  b.querySelectorAll('.opts button').forEach(x=>{if(x.dataset.o===norm(it.a))x.classList.add('ok');else if(x===o)x.classList.add('bad')});
+  $('qfb').className='fb '+(ok?'ok':'bad');$('qfb').textContent=ok?'Correct!':'The answer was: '+norm(it.a);
+
+  $('qnext').hidden=false;$('qnext').focus()};
+ $('qnext').onclick=()=>{Q.n++;drawQ()};
+}
+function tab(t){const l=t==='list';$('t-list').setAttribute('aria-selected',l);$('t-quiz').setAttribute('aria-selected',!l);$('v-list').hidden=!l;$('v-quiz').hidden=l;if(!l&&!Q)newQuiz()}
+$('t-list').onclick=()=>tab('list');$('t-quiz').onclick=()=>tab('quiz');
+render();prog();
+}
+</script>
+</body>
+</html>
