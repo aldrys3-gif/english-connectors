@@ -74,18 +74,19 @@ table.vt td,table.vt th{border-bottom:1px solid var(--line);padding:5px 8px;text
 .sw input:checked+span{background:var(--sun)}
 .sw input:checked+span::after{transform:translateX(22px)}
 .sw input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+.tpg{margin:0 0 10px;color:var(--mute);font-size:14px}
+.pnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:24px 0 8px}.pnav a{text-decoration:none;display:inline-flex;align-items:center}
 body:not(.es-on) .es{display:none!important}
 </style>
 </head>
 <body>
+<script src="../menu.js"></script>
 <header>
  <div class="wrap">
-  <a class="back" href="../">← 50 connectors app</a> · <a class="back" href="../interview/">Job interview English</a>
   <div class="hero">
    <div style="flex:1 1 320px"><h1>English grammar practice</h1><p>Read the rules, then practise.</p></div>
    <div class="prog"><b id="pn">0</b> / <span id="pt">0</span> exercises done<div class="bar"><i id="pb"></i></div></div>
   </div>
-  <nav role="tablist" id="tabs"></nav>
  </div>
 </header>
 <main class="wrap" id="main"></main>
@@ -103,19 +104,19 @@ const T=[
  introEs:"Se usa para acciones terminadas en un momento concreto del pasado. Es lo que más usarás en entrevistas para contar tu experiencia.",
  rules:[
   {h:"1. Regular verbs: add -ed",en:"Add -ed to the verb. The form is the same for I, you, he, she, we, they.",
-   es:"Añade -ed al verbo. Es igual para todas las personas. Tu error más común es olvidarlo: si fue ayer, lleva -ed.",
+   es:"Añade -ed al verbo. Es igual para todas las personas. El error más común es olvidarlo: si fue ayer, lleva -ed.",
    ex:[["I tested the backup yesterday.","Probé la copia de seguridad ayer."],["We replaced the faulty disk last week.","Cambiamos el disco averiado la semana pasada."]],
    mis:[["I test it yesterday","I tested it yesterday"],["I replace the cable","I replaced the cable"]]},
   {h:"2. Spelling rules",en:"Verb ends in -e: add -d (live → lived). Consonant + y: -ied (study → studied). Vowel + y: -yed (play → played). Short verb ending consonant-vowel-consonant: double the last letter (stop → stopped, plan → planned).",
    es:"Termina en -e: solo -d. Consonante + y: cambia a -ied. Vocal + y: -yed. Verbo corto consonante-vocal-consonante: dobla la última letra.",
-   ex:[["She moved to Spain in 2019.","Se mudó a España en 2019."],["I studied English last night.","Estudié inglés anoche."],["The service stopped at 3 am.","El servicio se detuvo a las 3 de la mañana."]]},
+   ex:[["She moved to Italy in 2019.","Se mudó a Italia en 2019."],["I studied English last night.","Estudié inglés anoche."],["The service stopped at 3 am.","El servicio se detuvo a las 3 de la mañana."]]},
   {h:"3. How to pronounce -ed",en:"Three sounds. /t/ after p, k, s, f, sh, ch (worked, fixed, replaced). /ɪd/ after t or d (tested, needed, started). /d/ after other sounds (called, played, cleaned). Only /ɪd/ adds a syllable.",
    es:"Tres sonidos. /t/ después de p, k, s, f, sh, ch: worked «uérkt», replaced «ripléist». /id/ después de t o d: tested «téstid», needed «nídid». /d/ en el resto: called «cold», played «pléid». Solo /id/ añade una sílaba: no digas «replac-ed».",
    ex:[["worked /t/ · fixed /t/ · replaced /t/","«uérkt» · «fikst» · «ripléist»"],["tested /ɪd/ · needed /ɪd/ · started /ɪd/","«téstid» · «nídid» · «stártid»"],["called /d/ · played /d/ · cleaned /d/","«cold» · «pléid» · «clínd»"]]},
   {h:"4. Common irregular verbs",en:"Irregular verbs don't use -ed. You must learn them. These are the most useful ones.",
    es:"Los irregulares no llevan -ed. Hay que aprenderlos de memoria. Estos son los más útiles.",
    html:'<div class="cols"><table class="vt"><tr><th>Verb</th><th>Past</th></tr>'+[["be","was / were"],["have","had"],["do","did"],["go","went"],["get","got"],["make","made"],["take","took"],["find","found"],["see","saw"],["come","came"],["say","said"],["tell","told"],["think","thought"],["buy","bought"],["build","built"],["write","wrote"],["know","knew"],["give","gave"],["leave","left"],["lead","led"],["put","put"],["set","set"],["run","ran"],["send","sent"]].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')+'</table></div>',
-   ex:[["I found the error in the logs.","Encontré el error en los logs."],["I went to Leixlip for the interview.","Fui a Leixlip para la entrevista."]]},
+   ex:[["I found the error in the logs.","Encontré el error en los logs."],["I went to the office for the interview.","Fui a la oficina para la entrevista."]]},
   {h:"5. Negatives and questions: did + base verb",en:"Use didn't / did + the base verb (no -ed, no irregular form). The past is already in «did».",
    es:"Con didn't y did el verbo va en su forma base, sin -ed. El pasado ya está en «did».",
    ex:[["I didn't test it.","No lo probé."],["Did you send the email?","¿Enviaste el correo?"]],
@@ -126,12 +127,12 @@ const T=[
   {t:"f",s:"We ___ the new switch last week. (install)",a:["installed"],o:["install","installing"],why:"Last week = past. install → installed.",es:"Instalamos el switch nuevo la semana pasada."},
   {t:"f",s:"I ___ the problem in the logs. (find)",a:["found"],o:["finded","find"],why:"Irregular: find → found.",es:"Encontré el problema en los logs."},
   {t:"f",s:"The engineer ___ the faulty disk. (replace)",a:["replaced"],o:["replace","replacing"],why:"replace ends in -e: just add -d. Say «ripléist», one syllable at the end.",es:"El técnico cambió el disco averiado."},
-  {t:"f",s:"She ___ to Spain in 2019. (move)",a:["moved"],o:["move","moving"],why:"Ends in -e: add -d → moved.",es:"Se mudó a España en 2019."},
+  {t:"f",s:"She ___ to Italy in 2019. (move)",a:["moved"],o:["move","moving"],why:"Ends in -e: add -d → moved.",es:"Se mudó a Italia en 2019."},
   {t:"f",s:"I ___ English every day last month. (study)",a:["studied"],o:["studyed","study"],why:"Consonant + y → -ied: studied.",es:"Estudié inglés todos los días el mes pasado."},
   {t:"f",s:"They ___ the migration two weeks ago. (plan)",a:["planned"],o:["planed","plan"],why:"Short verb, consonant-vowel-consonant: double the n → planned.",es:"Planificaron la migración hace dos semanas."},
   {t:"f",s:"I ___ a new laptop on Friday. (buy)",a:["bought"],o:["buyed","buy"],why:"Irregular: buy → bought.",es:"Me compré un portátil nuevo el viernes."},
   {t:"f",s:"He ___ me about the job. (tell)",a:["told"],o:["telled","tell"],why:"Irregular: tell → told.",es:"Me habló del trabajo."},
-  {t:"f",s:"I ___ to Dublin in March. (go)",a:["went"],o:["goed","go"],why:"Irregular: go → went.",es:"Fui a Dublín en marzo."},
+  {t:"f",s:"I ___ to London in March. (go)",a:["went"],o:["goed","go"],why:"Irregular: go → went.",es:"Fui a Londres en marzo."},
   {t:"f",s:"I ___ every cable before the move. (label)",a:["labelled","labeled"],o:["label","labelling"],why:"label → labelled (UK) or labeled (US). Both are correct.",es:"Etiqueté todos los cables antes de la mudanza."},
   {t:"f",s:"I didn't ___ the backup. (check)",a:["check"],o:["checked","checking"],why:"After didn't, use the base verb: didn't check.",es:"No revisé la copia de seguridad."},
   {t:"f",s:"Did you ___ the email? (send)",a:["send"],o:["sent","sended"],why:"After did, use the base verb: Did you send…?",es:"¿Enviaste el correo?"},
@@ -153,36 +154,36 @@ const T=[
    es:"Depende del sonido, no de la letra. «hour» empieza con sonido vocal (la h no suena): an hour. «university» empieza con sonido «yu»: a university. «SSD» se dice «es-es-dí»: an SSD.",
    ex:[["an hour · an IT job · an SSD · an email","an + sonido vocal"],["a university · a USB cable · a server · a European company","a + sonido consonante («yu», «s»…)"]]},
   {h:"3. Jobs and descriptions need a/an",en:"Use a/an with jobs, and with adjective + noun descriptions.",
-   es:"En español decimos «soy administrador», sin artículo. En inglés es obligatorio: I'm a systems administrator. Para describir algo también: It's a great place.",
-   ex:[["I'm a systems administrator.","Soy administrador de sistemas."],["Dublin is a great place to live.","Dublín es un gran sitio para vivir."]],
-   mis:[["I'm systems administrator","I'm a systems administrator"],["It's the great place","It's a great place"]]},
+   es:"En español decimos «soy profesor», sin artículo. En inglés es obligatorio: I'm a teacher. Para describir algo también: It's a great place.",
+   ex:[["I'm a teacher.","Soy profesor."],["London is a great place to live.","Londres es un gran sitio para vivir."]],
+   mis:[["I'm teacher","I'm a teacher"],["It's the great place","It's a great place"]]},
   {h:"4. the: specific, both people know which one",en:"Use the when the listener knows which one: you mentioned it before, there is only one, or it's a superlative (the best, the biggest).",
    es:"the = la cosa concreta que los dos conocéis: ya la mencionaste, solo hay una, o es un superlativo.",
    ex:[["I bought a laptop. The laptop is very fast.","Compré un portátil. El portátil es muy rápido."],["The best part of my job is solving problems.","Lo mejor de mi trabajo es resolver problemas."]]},
   {h:"5. No article: general ideas, most places, fixed phrases",en:"No article for plural or uncountable nouns in general, most cities and countries, and phrases like go to work, at home, by bus.",
    es:"Sin artículo cuando hablas en general (en español sí lo ponemos: «me gusta la música»), con ciudades y casi todos los países, y en frases fijas. Excepciones: the UK, the USA.",
-   ex:[["I love music.","Me encanta la música."],["Servers need cooling.","Los servidores necesitan refrigeración."],["I live in Dublin. I go to work by bus.","Vivo en Dublín. Voy al trabajo en bus."]],
+   ex:[["I love music.","Me encanta la música."],["Servers need cooling.","Los servidores necesitan refrigeración."],["I live in London. I go to work by bus.","Vivo en Londres. Voy al trabajo en bus."]],
    mis:[["The life is hard","Life is hard"],["I go to the work","I go to work"]]}
  ],
  ex:[
-  {t:"c",s:"I'm ___ systems administrator.",a:["a"],why:"Jobs need a/an.",es:"Soy administrador de sistemas."},
+  {t:"c",s:"I'm ___ teacher.",a:["a"],why:"Jobs need a/an.",es:"Soy profesor."},
   {t:"c",s:"I'm looking for ___ IT job.",a:["an"],why:"IT is said «ai-ti»: vowel sound → an.",es:"Busco un trabajo de IT."},
   {t:"c",s:"I need ___ hour to fix it.",a:["an"],why:"The h in hour is silent: vowel sound → an.",es:"Necesito una hora para arreglarlo."},
   {t:"c",s:"She studied at ___ university in Madrid.",a:["a"],why:"university starts with a «yu» sound (consonant) → a.",es:"Estudió en una universidad de Madrid."},
   {t:"c",s:"We need ___ SSD for this server.",a:["an"],why:"SSD is said «es-es-dee»: vowel sound → an.",es:"Necesitamos un SSD para este servidor."},
   {t:"c",s:"It's ___ USB cable.",a:["a"],why:"USB is said «yu-es-bee»: «yu» sound → a.",es:"Es un cable USB."},
-  {t:"c",s:"Dublin is ___ great place to live.",a:["a"],why:"Description with adjective + noun: a great place.",es:"Dublín es un gran sitio para vivir."},
+  {t:"c",s:"London is ___ great place to live.",a:["a"],why:"Description with adjective + noun: a great place.",es:"Londres es un gran sitio para vivir."},
   {t:"c",s:"I found an error. ___ error was in the config file.",a:["the"],why:"Second time you mention it: the.",es:"Encontré un error. El error estaba en el archivo de configuración."},
   {t:"c",s:"___ best part of my job is solving problems.",a:["the"],why:"Superlative (best) → the.",es:"Lo mejor de mi trabajo es resolver problemas."},
   {t:"c",s:"Can you close ___ door, please?",a:["the"],why:"Both people know which door: the.",es:"¿Puedes cerrar la puerta, por favor?"},
-  {t:"c",s:"I live in ___ Dublin.",a:[NA],why:"No article with cities.",es:"Vivo en Dublín."},
+  {t:"c",s:"I live in ___ London.",a:[NA],why:"No article with cities.",es:"Vivo en Londres."},
   {t:"c",s:"I love ___ music.",a:[NA],why:"Music in general: no article.",es:"Me encanta la música."},
   {t:"c",s:"___ servers need cooling.",a:[NA],why:"Servers in general (all servers): no article.",es:"Los servidores necesitan refrigeración."},
   {t:"c",s:"___ servers in this rack are very old.",a:["the"],why:"Specific servers (in this rack): the.",es:"Los servidores de este rack son muy viejos."},
   {t:"c",s:"I go to ___ work by bus.",a:[NA],why:"Fixed phrase: go to work.",es:"Voy al trabajo en bus."},
   {t:"c",s:"My brother lives in ___ United States.",a:["the"],why:"Exception: the United States, the UK.",es:"Mi hermano vive en Estados Unidos."},
   {t:"c",s:"I have ___ interview tomorrow.",a:["an"],why:"interview starts with a vowel sound → an.",es:"Tengo una entrevista mañana."},
-  {t:"c",s:"___ life in Ireland is expensive.",a:[NA],why:"Life in general: no article.",es:"La vida en Irlanda es cara."}
+  {t:"c",s:"___ life in Canada is expensive.",a:[NA],why:"Life in general: no article.",es:"La vida en Canadá es cara."}
  ]},
 {id:"verbs",title:"Verb patterns: to / -ing",es:"Verbo + to / -ing",
  intro:"When two verbs go together, the second one takes a specific form: to + verb, verb-ing, or the base verb. It depends on the first verb.",
@@ -218,7 +219,7 @@ const T=[
   {t:"c",s:"Which sentence is correct?",a:["I agree with you."],o:["I am agree with you.","I agreeing with you."],why:"agree is a verb: I agree. No «am».",es:"Estoy de acuerdo contigo."},
   {t:"f",s:"I want ___ a job in IT. (find)",a:["to find"],o:["finding","find"],why:"want + to + verb.",es:"Quiero encontrar un trabajo de IT."},
   {t:"f",s:"I need ___ the firewall. (update)",a:["to update"],o:["updating","update"],why:"need + to + verb.",es:"Tengo que actualizar el firewall."},
-  {t:"f",s:"He decided ___ to Ireland. (move)",a:["to move"],o:["moving","move"],why:"decide + to + verb.",es:"Decidió mudarse a Irlanda."},
+  {t:"f",s:"He decided ___ to Canada. (move)",a:["to move"],o:["moving","move"],why:"decide + to + verb.",es:"Decidió mudarse a Canadá."},
   {t:"f",s:"I forgot ___ the door. (lock)",a:["to lock"],o:["lock","locked"],why:"forget + to + verb (you didn't do it).",es:"Se me olvidó cerrar la puerta con llave."},
   {t:"f",s:"I'd like ___ a question about the role. (ask)",a:["to ask"],o:["asking","ask"],why:"would like + to + verb.",es:"Me gustaría hacer una pregunta sobre el puesto."},
   {t:"f",s:"I enjoy ___ with Linux. (work)",a:["working"],o:["to work","work"],why:"enjoy + -ing.",es:"Disfruto trabajando con Linux."},
@@ -286,38 +287,38 @@ const T=[
    es:"have/has + participio. Los regulares terminan en -ed, como el pasado. Los irregulares hay que aprenderlos.",
    html:'<div class="cols"><table class="vt"><tr><th>Verb</th><th>Past</th><th>Participle</th></tr>'+[["be","was/were","been"],["do","did","done"],["go","went","gone / been"],["see","saw","seen"],["write","wrote","written"],["take","took","taken"],["know","knew","known"],["give","gave","given"],["find","found","found"],["make","made","made"],["lead","led","led"],["send","sent","sent"],["read","read","read"],["lose","lost","lost"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')+'</table></div>',
    ex:[["I have used Kubernetes.","He usado Kubernetes."],["She has written the documentation.","Ella ha escrito la documentación."]]},
-  {h:"2. Finished time → Past Simple",en:"With yesterday, last week, in 2020, two years ago, when I was at CMR… use the Past Simple. Never the Present Perfect.",
+  {h:"2. Finished time → Past Simple",en:"With yesterday, last week, in 2020, two years ago, when I was at university… use the Past Simple. Never the Present Perfect.",
    es:"Si dices cuándo pasó (ayer, en 2020, hace dos años), usa el pasado simple. «I have finished it yesterday» es incorrecto.",
-   ex:[["I finished the report yesterday.","Terminé el informe ayer."],["I worked at CMR Group until March 2026.","Trabajé en CMR Group hasta marzo de 2026. (ya no trabajo allí)"]],
+   ex:[["I finished the report yesterday.","Terminé el informe ayer."],["I worked at that company for five years.","Trabajé en esa empresa cinco años. (ya no trabajo allí)"]],
    mis:[["I have finished it yesterday","I finished it yesterday"]]},
   {h:"3. Experience, no specific time → Present Perfect",en:"For life experience, use the Present Perfect. Questions often use ever: Have you ever…?",
    es:"Para experiencias sin decir cuándo: Have you ever…? (¿Alguna vez has…?). En entrevistas: I have managed teams of five people.",
    ex:[["Have you ever used Terraform?","¿Has usado alguna vez Terraform?"],["I have migrated more than 200 virtual machines.","He migrado más de 200 máquinas virtuales."]]},
-  {h:"4. Still true now: for / since",en:"For something that started in the past and continues now, use the Present Perfect with for (a period: 17 years) or since (a starting point: March, 2020).",
-   es:"«Llevo 17 años en IT» = I have worked in IT for 17 years. NUNCA «I work in IT since 17 years». for + duración (17 years); since + punto de inicio (March, 2020).",
-   ex:[["I have worked in IT for 17 years.","Llevo 17 años trabajando en IT."],["I have lived in Dublin since March.","Vivo en Dublín desde marzo."]],
-   mis:[["I work in IT since 17 years","I have worked in IT for 17 years"],["I live here since March","I have lived here since March"]]},
+  {h:"4. Still true now: for / since",en:"For something that started in the past and continues now, use the Present Perfect with for (a period: 10 years) or since (a starting point: March, 2020).",
+   es:"«Llevo 10 años en IT» = I have worked in IT for 10 years. NUNCA «I work in IT since 10 years». for + duración (10 years); since + punto de inicio (March, 2020).",
+   ex:[["I have worked in IT for 10 years.","Llevo 10 años trabajando en IT."],["I have lived in London since March.","Vivo en Londres desde marzo."]],
+   mis:[["I work in IT since 10 years","I have worked in IT for 10 years"],["I live here since March","I have lived here since March"]]},
   {h:"5. How long…? / When…?",en:"How long have you…? asks about duration up to now (Present Perfect). When did you…? asks about a moment (Past Simple).",
    es:"How long have you…? = ¿Cuánto tiempo llevas…? When did you…? = ¿Cuándo…? (momento, pasado simple).",
-   ex:[["How long have you lived in Ireland?","¿Cuánto tiempo llevas viviendo en Irlanda?"],["When did you move to Ireland?","¿Cuándo te mudaste a Irlanda?"]]}
+   ex:[["How long have you lived in Canada?","¿Cuánto tiempo llevas viviendo en Canadá?"],["When did you move to Canada?","¿Cuándo te mudaste a Canadá?"]]}
  ],
  ex:[
-  {t:"f",s:"I ___ in IT for 17 years, and I still love it. (work)",a:["have worked","have been working"],o:["work","worked"],why:"Started in the past and still true now: have worked + for.",es:"Llevo 17 años trabajando en IT y todavía me encanta."},
-  {t:"f",s:"I ___ at CMR Group until March 2026. (work)",a:["worked"],o:["have worked","work"],why:"Finished period (that job is over): Past Simple.",es:"Trabajé en CMR Group hasta marzo de 2026."},
+  {t:"f",s:"I ___ in IT for 10 years, and I still love it. (work)",a:["have worked","have been working"],o:["work","worked"],why:"Started in the past and still true now: have worked + for.",es:"Llevo 10 años trabajando en IT y todavía me encanta."},
+  {t:"f",s:"I ___ at my last company for five years. (work)",a:["worked"],o:["have worked","work"],why:"«my last company» = that job is over: Past Simple.",es:"Trabajé cinco años en mi última empresa."},
   {t:"f",s:"Have you ever ___ Kubernetes? (use)",a:["used"],o:["use","using"],why:"have + participle: used.",es:"¿Has usado alguna vez Kubernetes?"},
   {t:"f",s:"She has already ___ the email. (send)",a:["sent"],o:["send","sended"],why:"Irregular participle: send → sent.",es:"Ella ya ha enviado el correo."},
   {t:"f",s:"I've ___ that film three times. (see)",a:["seen"],o:["saw","see"],why:"Participle of see: seen (saw is the past).",es:"He visto esa película tres veces."},
   {t:"f",s:"She has ___ the documentation. (write)",a:["written"],o:["wrote","writed"],why:"Participle of write: written.",es:"Ha escrito la documentación."},
   {t:"c",s:"I ___ to London last year.",a:["went"],o:["have gone","have been"],why:"last year = finished time: Past Simple.",es:"Fui a Londres el año pasado."},
   {t:"c",s:"He ___ the project in 2024.",a:["finished"],o:["has finished","finish"],why:"in 2024 = finished time: Past Simple.",es:"Terminó el proyecto en 2024."},
-  {t:"c",s:"I have lived in Dublin ___ March.",a:["since"],o:["for","from"],why:"Starting point (March): since.",es:"Vivo en Dublín desde marzo."},
-  {t:"c",s:"I have lived in Dublin ___ nine months.",a:["for"],o:["since","during"],why:"Duration (nine months): for.",es:"Llevo nueve meses viviendo en Dublín."},
-  {t:"c",s:"Which sentence is correct?",a:["I have worked in IT for 17 years."],o:["I work in IT since 17 years.","I am working in IT since 17 years."],why:"Still true now + duration: have worked + for.",es:"Llevo 17 años trabajando en IT."},
+  {t:"c",s:"I have lived in London ___ March.",a:["since"],o:["for","from"],why:"Starting point (March): since.",es:"Vivo en Londres desde marzo."},
+  {t:"c",s:"I have lived in London ___ nine months.",a:["for"],o:["since","during"],why:"Duration (nine months): for.",es:"Llevo nueve meses viviendo en Londres."},
+  {t:"c",s:"Which sentence is correct?",a:["I have worked in IT for 10 years."],o:["I work in IT since 10 years.","I am working in IT since 10 years."],why:"Still true now + duration: have worked + for.",es:"Llevo 10 años trabajando en IT."},
   {t:"c",s:"Which sentence is correct?",a:["I finished the report yesterday."],o:["I have finished the report yesterday.","I have finish the report yesterday."],why:"yesterday = finished time: Past Simple.",es:"Terminé el informe ayer."},
   {t:"c",s:"I ___ my badge. I can't open the door.",a:["have lost"],o:["have lose","lose"],why:"Result now (I can't open the door): have lost.",es:"He perdido mi tarjeta. No puedo abrir la puerta."},
-  {t:"c",s:"How long ___ you lived in Ireland?",a:["have"],o:["did","are"],why:"How long… up to now: have you lived.",es:"¿Cuánto tiempo llevas viviendo en Irlanda?"},
+  {t:"c",s:"How long ___ you lived in Canada?",a:["have"],o:["did","are"],why:"How long… up to now: have you lived.",es:"¿Cuánto tiempo llevas viviendo en Canadá?"},
   {t:"c",s:"When ___ you start your current job?",a:["did"],o:["have","do"],why:"When = a moment in the past: did.",es:"¿Cuándo empezaste en tu trabajo actual?"},
-  {t:"c",s:"___ you ever been to Spain?",a:["have"],o:["did","do"],why:"Experience with ever: Have you ever been…?",es:"¿Has estado alguna vez en España?"}
+  {t:"c",s:"___ you ever been to Italy?",a:["have"],o:["did","do"],why:"Experience with ever: Have you ever been…?",es:"¿Has estado alguna vez en Italia?"}
  ]},
 {id:"questions",title:"Questions",es:"Preguntas",
  intro:"In English, questions change the word order: question word + auxiliary (do, does, did, is, are, have, can…) + subject + verb.",
@@ -377,7 +378,7 @@ const T=[
   {h:"3. Work and processes",en:"Words for tickets, shifts and problems.",es:"Palabras para tickets, turnos y problemas.",
    html:VT([["troubleshoot","find and fix a problem step by step","trábolshut"],["escalate","pass a problem to a higher level","éskaleit"],["handover","information you give the next shift","jándouver"],["diagnostics","tests to find what is wrong","daiagnóstiks"],["compatible","works together with something else","kompátibol"],["priority","how urgent something is","praióriti"],["colleague","a person you work with","kólig"]])},
   {h:"4. Careful with these",en:"Common mistakes with IT words.",es:"Errores comunes con palabras de IT.",
-   ex:[["server = a machine (servidor) · service = a program running on it (servicio)","«sérver» / «sérvis»"],["fibre (UK) · fiber (US)","Irlanda usa la forma británica: fibre."]],
+   ex:[["server = a machine (servidor) · service = a program running on it (servicio)","«sérver» / «sérvis»"],["fibre (UK) · fiber (US)","Reino Unido e Canadá escriben fibre; EE. UU., fiber."]],
    mis:[["powered cable","power cable"],["the servers is down","the server is down / the servers are down"]]}
  ],
  ex:[
@@ -440,20 +441,20 @@ const T=[
  rules:[
   {h:"1. Time: at / on / in",en:"at + clock time and night (at 9, at night). on + days and dates (on Monday, on 14 December). in + months, years, seasons, parts of the day (in March, in 2026, in the morning).",
    es:"at: hora exacta y «at night». on: días y fechas. in: meses, años, estaciones, «in the morning / afternoon / evening».",
-   ex:[["The interview is on Monday at 10.","La entrevista es el lunes a las 10."],["I moved to Dublin in March.","Me mudé a Dublín en marzo."]],
+   ex:[["The interview is on Monday at 10.","La entrevista es el lunes a las 10."],["I moved to London in March.","Me mudé a Londres en marzo."]],
    mis:[["in Monday","on Monday"],["on the morning","in the morning"]]},
-  {h:"2. Place: at / on / in",en:"at + a point or place (at the office, at work, at home, at the door). in + inside or a city/country (in the room, in Dublin). on + a surface or floor (on the desk, on the second floor).",
-   es:"at: un punto o lugar (at work, at home). in: dentro o ciudad/país (in Dublin). on: superficie o planta (on the second floor).",
+  {h:"2. Place: at / on / in",en:"at + a point or place (at the office, at work, at home, at the door). in + inside or a city/country (in the room, in London). on + a surface or floor (on the desk, on the second floor).",
+   es:"at: un punto o lugar (at work, at home). in: dentro o ciudad/país (in London). on: superficie o planta (on the second floor).",
    ex:[["I'm at the office.","Estoy en la oficina."],["The server room is on the second floor.","La sala de servidores está en la segunda planta."]],
    mis:[["in the second floor","on the second floor"]]},
   {h:"3. for / since / during / ago",en:"for + a period (for two hours). since + a starting point (since 2020). during + a noun (during the meeting). ago goes after a time (two years ago).",
    es:"for = durante (duración). since = desde. during = durante + algo (la reunión). ago = hace, y va detrás: two years ago.",
    ex:[["My phone rang during the meeting.","Sonó mi móvil durante la reunión."],["I finished college twenty years ago.","Terminé la universidad hace veinte años."]],
    mis:[["ago two years","two years ago"]]},
-  {h:"4. Transport and arriving",en:"by bus, by car, by train, but on foot. arrive at a building or point (at the airport), arrive in a city or country (in Dublin). Never «arrive to».",
+  {h:"4. Transport and arriving",en:"by bus, by car, by train, but on foot. arrive at a building or point (at the airport), arrive in a city or country (in London). Never «arrive to».",
    es:"by + transporte, pero on foot (a pie). arrive at (edificio) / arrive in (ciudad, país). «arrive to» es incorrecto.",
    ex:[["I go to work by bus.","Voy al trabajo en bus."],["We arrived at the airport at 6.","Llegamos al aeropuerto a las 6."]],
-   mis:[["arrive to Dublin","arrive in Dublin"],["go in bus","go by bus"]]},
+   mis:[["arrive to London","arrive in London"],["go in bus","go by bus"]]},
   {h:"5. Fixed combinations",en:"Some words always go with the same preposition. Learn them together.",
    es:"Algunas palabras siempre van con la misma preposición. Apréndelas juntas.",
    html:VT([["interested in","Me interesa…"],["good at","Se me da bien…"],["responsible for","Responsable de…"],["depend on","Depender de…"],["married to","Casado con…"],["experience in / with","Experiencia en / con…"]],["Combination","Español"])}
@@ -461,13 +462,13 @@ const T=[
  ex:[
   {t:"c",s:"The meeting is ___ 9 o'clock.",a:["at"],o:["on","in"],why:"Clock time: at.",es:"La reunión es a las 9."},
   {t:"c",s:"I start my new job ___ Monday.",a:["on"],o:["in","at"],why:"Days: on.",es:"Empiezo el nuevo trabajo el lunes."},
-  {t:"c",s:"I moved to Dublin ___ March.",a:["in"],o:["on","at"],why:"Months: in.",es:"Me mudé a Dublín en marzo."},
+  {t:"c",s:"I moved to London ___ March.",a:["in"],o:["on","at"],why:"Months: in.",es:"Me mudé a Londres en marzo."},
   {t:"c",s:"The interview is ___ 14 December.",a:["on"],o:["in","at"],why:"Dates: on.",es:"La entrevista es el 14 de diciembre."},
   {t:"c",s:"The company was founded ___ 1998.",a:["in"],o:["on","at"],why:"Years: in.",es:"La empresa se fundó en 1998."},
   {t:"c",s:"I work better ___ the morning.",a:["in"],o:["on","at"],why:"Parts of the day: in the morning.",es:"Trabajo mejor por la mañana."},
   {t:"c",s:"I don't like working ___ night.",a:["at"],o:["in","on"],why:"Fixed expression: at night.",es:"No me gusta trabajar de noche."},
   {t:"c",s:"I'm ___ the office now.",a:["at"],o:["on","to"],why:"A place/point: at the office.",es:"Estoy en la oficina."},
-  {t:"c",s:"I live ___ Dublin.",a:["in"],o:["at","on"],why:"Cities: in.",es:"Vivo en Dublín."},
+  {t:"c",s:"I live ___ London.",a:["in"],o:["at","on"],why:"Cities: in.",es:"Vivo en Londres."},
   {t:"c",s:"The server room is ___ the second floor.",a:["on"],o:["in","at"],why:"Floors: on.",es:"La sala de servidores está en la segunda planta."},
   {t:"c",s:"I go to work ___ bus.",a:["by"],o:["in","on"],why:"Transport: by bus.",es:"Voy al trabajo en bus."},
   {t:"c",s:"I finished college twenty years ___.",a:["ago"],o:["before","since"],why:"ago goes after the time.",es:"Terminé la universidad hace veinte años."},
@@ -476,7 +477,7 @@ const T=[
   {t:"c",s:"I'm interested ___ cloud technologies.",a:["in"],o:["on","for"],why:"interested in.",es:"Me interesan las tecnologías cloud."},
   {t:"c",s:"It depends ___ the budget.",a:["on"],o:["of","from"],why:"depend on (not «of»).",es:"Depende del presupuesto."},
   {t:"c",s:"We arrived ___ the airport at 6.",a:["at"],o:["to","in"],why:"arrive at + building or point.",es:"Llegamos al aeropuerto a las 6."},
-  {t:"c",s:"Which sentence is correct?",a:["I arrived in Dublin in March."],o:["I arrived to Dublin in March.","I arrived at Dublin on March."],why:"arrive in + city; in + month.",es:"Llegué a Dublín en marzo."}
+  {t:"c",s:"Which sentence is correct?",a:["I arrived in London in March."],o:["I arrived to London in March.","I arrived at London on March."],why:"arrive in + city; in + month.",es:"Llegué a Londres en marzo."}
  ]},
 {id:"pairs",title:"Confusing words",es:"Palabras que se confunden",
  intro:"Pairs of words that Spanish speakers often mix up.",
@@ -546,11 +547,14 @@ const setEs=v=>{esOn=v;tg.checked=v;document.body.classList.toggle('es-on',v);tr
 setEs(esOn);tg.addEventListener('change',()=>setEs(tg.checked));
 
 let view=T[0].id;
-try{const h=location.hash.slice(1);if(h==='quiz'||T.some(t=>t.id===h))view=h}catch(e){}
+const fromHash=()=>{const h=location.hash.slice(1);view=(h==='quiz'||h==='mine'||T.some(t=>t.id===h))?h:T[0].id};
+fromHash();
+addEventListener('hashchange',()=>{fromHash();render();window.scrollTo(0,0)});
 function drawTabs(){
+ const tp=$('tp'),ct=T.find(t=>t.id===view);if(tp&&ct)tp.textContent=`${doneIn(ct)} / ${ct.ex.length} done in this topic`;
+ if(!$('tabs'))return;
  $('tabs').innerHTML=T.map(t=>`<button role="tab" data-v="${t.id}" aria-selected="${view===t.id}">${esc(t.title)}<small>${doneIn(t)}/${t.ex.length}</small></button>`).join('')+`<button role="tab" data-v="quiz" aria-selected="${view==='quiz'}">Mixed quiz</button>`;
 }
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;try{history.replaceState(null,'','#'+view)}catch(e){}drawTabs();render();window.scrollTo(0,0)});
 
 function ruleHTML(r){
  return `<div class="rule"><h4>${esc(r.h)}</h4><p>${esc(r.en)}</p><p class="es esx">${esc(r.es)}</p>${r.html||''}
@@ -570,13 +574,15 @@ function result(id,ok,x){
 }
 function render(){
  const m=$('main');
- const at=$('tabs').querySelector('[aria-selected=true]');if(at){const n=$('tabs');n.scrollLeft=at.offsetLeft-n.clientWidth/2+at.offsetWidth/2}
  if(view==='quiz'){m.innerHTML='<h2>Mixed quiz</h2><p class="lead">10 random questions from all topics.</p><div class="qbox" id="qbox"></div>';newQuiz();return}
  const t=T.find(t=>t.id===view);
- m.innerHTML=`<h2>${esc(t.title)}</h2><p class="lead">${esc(t.intro)}</p><p class="es esx">${esc(t.introEs)}</p>
+ const ti=T.indexOf(t),pv=T[ti-1],nx=T[ti+1];
+ m.innerHTML=`<h2>${esc(t.title)}</h2><p class="tpg" id="tp"></p><p class="lead">${esc(t.intro)}</p><p class="es esx">${esc(t.introEs)}</p>
  <h3 class="sec">Rules and examples</h3>${t.rules.map(ruleHTML).join('')}
  <h3 class="sec">Practice</h3>${t.ex.map((x,k)=>exHTML(t,x,k)).join('')}
+ <div class="pnav">${pv?`<a class="btn ghost" href="#${pv.id}">← ${esc(pv.title)}</a>`:'<span></span>'}<a class="btn" href="#${nx?nx.id:'quiz'}">${nx?esc(nx.title):'Mixed quiz'} →</a></div>
  <button class="btn ghost" id="reset">Reset this topic</button>`;
+ drawTabs();
  $('reset').onclick=()=>{t.ex.forEach((_,k)=>delete S[t.id+'-'+k]);save();prog();render()};
 }
 $('main').addEventListener('submit',e=>{

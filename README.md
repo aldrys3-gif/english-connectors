@@ -35,11 +35,13 @@ Each topic has rules with examples, common mistakes (✗ / ✓), and practice ex
 ## Job interview English (`/interview/`)
 
 - The STAR method (Situation, Task, Action, Result): rules, useful phrases, exercises.
-- Key answers for common questions (about me, why this company, strengths, why I left, questions to ask).
-- Two personal STAR stories (fixing a server, documenting procedures) and three example stories to adapt.
+- Model answers for common questions (about me, why this company, strengths, why I left, questions to ask).
+- Five model STAR stories to adapt (fixing a server, improving a process, working under pressure, teamwork, a mistake).
 - **Your answers**: write your own answer to 10 common questions. Saved in the browser, with word count, speaking time, and an automatic check for common mistakes.
 
 ## Common features
+
+- **Main drop-down menu** at the top of every page (`menu.js`) to jump to any app, topic or quiz.
 
 - Optional **Spanish help** switch (floating button) with translations and explanations.
 - Progress saved in the browser (localStorage).
