@@ -21,6 +21,9 @@ Topics so far:
 1. Past Simple: regular verbs (-ed), spelling, -ed pronunciation, irregular verbs, negatives and questions.
 2. Articles: a / an / the / no article.
 3. Verb patterns: to + verb, verb + -ing, after prepositions and modal verbs.
+4. Singular, plural & uncountable: people/someone, strengths, advice/information/software, many/much, a few/a little.
+5. Present Perfect vs Past Simple: have + participle, for/since, experience vs finished time.
+6. Questions: word order, do/does/did, subject questions, polite questions, asking to repeat.
 
 Each topic has rules with examples, common mistakes (✗ / ✓), and practice exercises (fill in the blank and multiple choice). Includes a mixed quiz across all topics.
 
