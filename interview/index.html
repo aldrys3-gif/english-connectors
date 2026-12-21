@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job interview English: the STAR method</title>
+<meta name="claude:search" content="Practice app for English job interviews with the STAR method (Situation, Task, Action, Result). Model answers for common interview questions, example stories, useful phrases, exercises, a mixed quiz, and a space to write your own answers with an automatic check for common mistakes. Optional Spanish help.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1330);--ink:light-dark(#121633,#eef1ff);--mute:light-dark(#555b7a,#a9b0d6);--blue:light-dark(#2340d9,#5f78ff);--sky:light-dark(#e9eeff,#1a2150);--line:light-dark(#d5dcf5,#2a336b);--sun:#ffd23f;--ok:light-dark(#1d7a46,#5fd393);--bad:light-dark(#c42b2b,#ff7b7b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--blue);color:#fff}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.back{display:inline-block;color:#fff;opacity:.85;padding-top:14px;font-size:14px}
+.hero{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;padding:14px 0 20px}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0}
+.hero p{margin:8px 0 0;opacity:.9}
+.prog{flex:0 1 300px}
+.prog b{font-size:40px;line-height:1}
+.bar{height:12px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .3s}
+nav{display:flex;gap:8px;padding-bottom:16px;flex-wrap:wrap}
+nav button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:9px 18px;min-height:44px;font-weight:600}
+nav button[aria-selected=true]{background:var(--sun);color:#121633;border-color:var(--sun)}
+nav small{font-weight:400;opacity:.8;margin-left:4px}
+@media (max-width:640px){nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 16px}nav button{white-space:nowrap;flex:none}}
+main{padding:22px 0 110px}
+h2{font-size:26px;margin:8px 0 4px;color:var(--blue)}
+h3.sec{font-size:20px;margin:30px 0 10px}
+.lead{margin:0 0 14px}
+.rule{border:2px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px}
+.rule h4{margin:0 0 6px;font-size:18px}
+.rule p{margin:0 0 8px}
+.esx{font-size:14px;color:var(--mute)}
+.ex{background:var(--sky);border-radius:10px;padding:8px 12px;margin:6px 0}
+.ex em{display:block;font-style:normal;font-size:14px;color:var(--mute)}
+.mis{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:15px}
+.mis .x{color:var(--bad);text-decoration:line-through}
+.mis .v{color:var(--ok);font-weight:600}
+table.vt{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.vt td,table.vt th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left}
+.cols{columns:2 220px;column-gap:24px}
+.q{border:2px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px}
+.q.done{border-color:var(--ok)}
+.q p{margin:0 0 4px;font-size:17px}
+.q small{display:block;color:var(--mute);font-size:13px}
+.row{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.row input{flex:1 1 180px;font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.row input.ok{border-color:var(--ok)}.row input.bad{border-color:var(--bad)}
+.btn{border:0;border-radius:8px;padding:8px 14px;min-height:44px;background:var(--ink);color:var(--bg);font-weight:600}
+.ghost{background:transparent;color:var(--blue);padding:8px 6px;border:0;font-weight:600;min-height:44px}
+.fb{font-size:14px;min-height:1.4em;margin-top:4px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.why{font-size:14px;background:var(--sky);border-radius:8px;padding:6px 10px;margin-top:6px}
+.blank{display:inline-block;min-width:60px;border-bottom:2px solid var(--blue)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:8px}
+.opts button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px;min-height:48px;font-weight:600}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.opts button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.qbox{border:2px solid var(--line);border-radius:16px;padding:22px;max-width:720px}
+.qmeta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+.qs{font-size:clamp(20px,3.5vw,26px);line-height:1.3;margin:14px 0 4px}
+.big{font-size:48px;font-weight:700;color:var(--blue);margin:0}
+.sw{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;min-height:52px;padding:8px 18px 8px 10px;border-radius:999px;background:var(--blue);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.3);user-select:none}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw span{width:52px;height:30px;border-radius:15px;background:rgba(255,255,255,.3);position:relative;transition:background .2s;flex:none}
+.sw span::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked+span{background:var(--sun)}
+.sw input:checked+span::after{transform:translateX(22px)}
+.sw input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+textarea{width:100%;margin-top:8px;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.mc{font-size:14px;margin-top:6px;color:var(--mute)}.warn{margin:6px 0 0;padding-left:20px;color:var(--bad)}.okm{color:var(--ok)}
+body:not(.es-on) .es{display:none!important}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="back" href="../">← 50 connectors app</a> · <a class="back" href="../grammar/">Grammar practice</a>
+  <div class="hero">
+   <div style="flex:1 1 320px"><h1>Job interview English</h1><p>Answer with the STAR method: Situation, Task, Action, Result.</p></div>
+   <div class="prog"><b id="pn">0</b> / <span id="pt">0</span> exercises done<div class="bar"><i id="pb"></i></div></div>
+  </div>
+  <nav role="tablist" id="tabs"></nav>
+ </div>
+</header>
+<main class="wrap" id="main"></main>
+<label class="sw" title="Show or hide Spanish help"><input type="checkbox" id="es-toggle"><span></span>Spanish help</label>
+<script>
+{
+function VT(rows,head){head=head||["Word","Meaning","Say it"];return '<table class="vt"><tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')+'</tr>').join('')+'</table>'}
+const STEP=["Situation","Task","Action","Result"];
+const T=[
+{id:"star",title:"The STAR method",es:"El método STAR",
+ intro:"In many interviews they ask «Tell me about a time when…». The STAR method gives your answer a clear structure in four parts: Situation, Task, Action, Result.",
+ introEs:"En las entrevistas te piden a menudo «Tell me about a time when…» (Cuéntame alguna vez que…). El método STAR ordena tu respuesta en 4 partes, para que no te pierdas y suene profesional.",
+ rules:[
+  {h:"S · Situation",en:"Where and when. Give the context in one or two short sentences.",
+   es:"El contexto: dónde y cuándo. Una o dos frases cortas. No des demasiados detalles aquí.",
+   ex:[["At my last job, one of our servers stopped working.","En mi último trabajo, uno de nuestros servidores dejó de funcionar."]]},
+  {h:"T · Task",en:"Your responsibility or goal. One sentence.",
+   es:"Tu responsabilidad u objetivo. Una frase.",
+   ex:[["I was responsible for the servers, so I had to fix it quickly.","Era el responsable de los servidores, así que tenía que arreglarlo rápido."]]},
+  {h:"A · Action",en:"What YOU did, step by step. This is the longest and most important part (more than half of your answer). Say «I», not «we».",
+   es:"Lo que hiciste TÚ, paso a paso. Es la parte más larga e importante (más de la mitad de la respuesta). Di «I», no «we»: quieren saber qué hiciste tú. Usa conectores: First, Then, After that.",
+   ex:[["First, I checked the logs. Then I found the faulty part. After that, I replaced it.","Primero revisé los logs. Luego encontré la pieza averiada. Después la cambié."]]},
+  {h:"R · Result",en:"What happened in the end. Use real numbers if you can (time, users, percentage). You can also say what you learned.",
+   es:"Cómo terminó. Si puedes, da números reales (tiempo, usuarios, porcentaje). También puedes decir qué aprendiste.",
+   ex:[["As a result, the server worked perfectly again.","Como resultado, el servidor volvió a funcionar perfectamente."],["I learned to always check the logs first.","Aprendí a revisar siempre los logs primero."]]},
+  {h:"Golden rules",en:"Use the Past Simple (it's a finished story: checked, replaced, found). Say «I». Finish with a result. Speak for one to two minutes (about 120–250 words). If you need time to think, don't say «uh»: use a phrase.",
+   es:"Pasado simple: es una historia terminada (checked, replaced, found: ¡no olvides el -ed!). Di «I». Termina con un resultado. Habla 1–2 minutos (unas 120–250 palabras). Si necesitas pensar, en vez de «uh» usa una frase como «That's a good question. Let me think.»",
+   mis:[["I check the logs","I checked the logs"],["We fixed it","I fixed it"],["uh… uh…","That's a good question. Let me think."]]},
+  {h:"Useful phrases for each step",en:"Learn one or two phrases for each part.",es:"Aprende una o dos frases para cada parte.",
+   html:VT([["Situation","At my last job, … · Once, at CMR Group, … · We had a problem with …"],["Task","I was responsible for … · My job was to … · I had to …"],["Action","First, I … · Then I … · After that, I … · Finally, I …"],["Result","As a result, … · In the end, … · This reduced … · I learned that …"],["To think","That's a good question. · Let me think for a second. · Well, …"]],["Step","Phrases"])}
+ ],
+ ex:[
+  {t:"c",s:"«At my last job, the file server stopped working on a Monday morning.» Which part is this?",a:["Situation"],why:"Where and when: Situation.",es:"«En mi último trabajo, el servidor de archivos dejó de funcionar un lunes por la mañana.»"},
+  {t:"c",s:"«My job was to restore the service as quickly as possible.» Which part is this?",a:["Task"],why:"Your responsibility: Task.",es:"«Mi trabajo era restaurar el servicio lo antes posible.»"},
+  {t:"c",s:"«First, I checked the event logs. Then I restarted the service.» Which part is this?",a:["Action"],why:"What you did, step by step: Action.",es:"«Primero revisé los registros de eventos. Luego reinicié el servicio.»"},
+  {t:"c",s:"«As a result, the users could work again in less than an hour.» Which part is this?",a:["Result"],why:"What happened in the end: Result.",es:"«Como resultado, los usuarios pudieron trabajar de nuevo en menos de una hora.»"},
+  {t:"c",s:"«I learned to always check the monitoring alerts first.» Which part is this?",a:["Result"],why:"What you learned goes in the Result.",es:"«Aprendí a revisar siempre las alertas de monitorización primero.»"},
+  {t:"c",s:"«After that, I called the vendor and ordered a new disk.» Which part is this?",a:["Action"],why:"Another step you did: Action.",es:"«Después, llamé al proveedor y pedí un disco nuevo.»"},
+  {t:"c",s:"Which part of a STAR answer should be the longest?",a:["Action"],why:"The Action shows what YOU did. It's more than half of the answer.",es:"La parte de Action debe ser la más larga."},
+  {t:"c",s:"Which phrase is best to start the Result?",a:["As a result,"],o:["First of all,","At my last job,"],why:"As a result / In the end introduce the result.",es:"«As a result» o «In the end» introducen el resultado."},
+  {t:"c",s:"Which phrase is best to start the Situation?",a:["At my last job,"],o:["As a result,","After that,"],why:"Start with where and when.",es:"Empieza con dónde y cuándo."},
+  {t:"c",s:"In the Action part, which sentence is better?",a:["I checked the logs."],o:["We checked the logs.","The logs was checked."],why:"Say what YOU did: «I».",es:"Di lo que hiciste tú: «I»."},
+  {t:"c",s:"Which sentence uses the correct tense for a STAR story?",a:["I replaced the faulty disk."],o:["I replace the faulty disk.","I am replace the faulty disk."],why:"A finished story: Past Simple with -ed.",es:"Historia terminada: pasado con -ed."},
+  {t:"c",s:"You need a moment to think. What do you say?",a:["That's a good question. Let me think."],o:["Uh… uh… uh…","I don't know."],why:"A thinking phrase sounds calm and professional.",es:"Una frase para pensar suena tranquila y profesional."},
+  {t:"c",s:"How long should a STAR answer be?",a:["One to two minutes"],o:["Ten seconds","Five to ten minutes"],why:"One to two minutes: enough detail, not too long.",es:"Uno o dos minutos."},
+  {t:"f",s:"First, I ___ the logs. (check)",a:["checked"],o:["check","checking"],why:"Past Simple: check → checked.",es:"Primero revisé los logs."},
+  {t:"f",s:"I was responsible ___ the backups.",a:["for"],o:["of","to"],why:"responsible for.",es:"Era responsable de las copias de seguridad."},
+  {t:"f",s:"As a ___, the server worked again.",a:["result"],o:["results","resume"],why:"Fixed phrase: As a result.",es:"Como resultado, el servidor volvió a funcionar."},
+  {t:"f",s:"In the ___, everything worked perfectly.",a:["end"],o:["final","finish"],why:"Fixed phrase: In the end (al final).",es:"Al final, todo funcionó perfectamente."}
+ ]},
+{id:"basics",title:"Your key answers",es:"Tus respuestas clave",
+ intro:"The questions in almost every interview, with the answers you practised for Intel. Change the company name for each interview.",
+ introEs:"Las preguntas que salen en casi todas las entrevistas, con las respuestas que practicaste para Intel. Cambia el nombre de la empresa en cada entrevista.",
+ rules:[
+  {h:"Tell me about yourself.",en:"Short: your experience, your last role, what you know how to do. About 30–60 seconds.",
+   es:"Corto: experiencia, último puesto, qué sabes hacer. Unos 30–60 segundos.",
+   ex:[["I have over seventeen years of experience in IT. My last role was Senior Systems Administrator. I've worked in data centres with servers, racks, network switches and cabling.","Tengo más de diecisiete años de experiencia en IT. Mi último puesto fue administrador de sistemas sénior. He trabajado en centros de datos con servidores, racks, switches de red y cableado."]]},
+  {h:"Why do you want to work here?",en:"Your answer for Intel. Change the company name and say something real about each company.",
+   es:"Tu respuesta para Intel. Cambia el nombre de la empresa y di algo real de cada una.",
+   ex:[["For me, it's a great opportunity to grow in my field. Intel is one of the best companies in the tech industry, and it opens a lot of doors.","Para mí es una gran oportunidad para crecer en mi campo. Intel es una de las mejores empresas del sector tecnológico y abre muchas puertas."]]},
+  {h:"What are your strengths?",en:"Name the strength, then give a short example.",es:"Di la fortaleza y luego un ejemplo corto.",
+   ex:[["My main strengths are documentation and organisation. I'm also very proactive. For example, at CMR Group I documented all our server procedures, so the team could solve problems faster.","Mis principales fortalezas son la documentación y la organización. También soy muy proactivo. Por ejemplo, en CMR Group documenté todos los procedimientos de servidores, para que el equipo resolviera los problemas más rápido."]]},
+  {h:"Why did you leave your last job?",en:"Positive and short. Never speak badly about your last company.",es:"Positivo y corto. Nunca hables mal de tu empresa anterior.",
+   ex:[["I left my last job because I was moving from Spain to Ireland. Ireland is my long-term home now, and I want to grow my career here.","Dejé mi último trabajo porque me mudaba de España a Irlanda. Irlanda es ahora mi hogar a largo plazo y quiero desarrollar mi carrera aquí."]]},
+  {h:"Do you have any questions for us?",en:"Always ask one or two. It shows interest.",es:"Pregunta siempre una o dos cosas. Demuestra interés.",
+   ex:[["What does a typical day look like in this role?","¿Cómo es un día normal en este puesto?"],["What would success look like in the first three months?","¿Qué se consideraría un buen trabajo en los tres primeros meses?"],["What are the next steps in the process?","¿Cuáles son los siguientes pasos del proceso?"]]}
+ ],
+ ex:[
+  {t:"f",s:"I have ___ seventeen years of experience in IT.",a:["over"],o:["more","since"],why:"over = more than. (You can also say «more than».)",es:"Tengo más de diecisiete años de experiencia en IT."},
+  {t:"f",s:"My last role ___ Senior Systems Administrator. (be)",a:["was"],o:["is","were"],why:"Your last role is finished: was.",es:"Mi último puesto fue administrador de sistemas sénior."},
+  {t:"f",s:"I've ___ in data centres with servers and racks. (work)",a:["worked"],o:["work","working"],why:"I've (I have) + participle: worked.",es:"He trabajado en centros de datos con servidores y racks."},
+  {t:"f",s:"It's a great opportunity to ___ in my field.",a:["grow"],o:["growing","grew"],why:"to + base verb: to grow.",es:"Es una gran oportunidad para crecer en mi campo."},
+  {t:"f",s:"Intel is one of the best ___ in the tech industry.",a:["companies"],o:["company","companys"],why:"one of the best + plural: companies.",es:"Intel es una de las mejores empresas del sector."},
+  {t:"f",s:"My main ___ are documentation and organisation.",a:["strengths"],o:["strength","strenghts"],why:"Two strengths: plural, and «are».",es:"Mis principales fortalezas son la documentación y la organización."},
+  {t:"f",s:"At CMR Group I ___ all our server procedures. (document)",a:["documented"],o:["document","documenting"],why:"Finished past: documented.",es:"En CMR Group documenté todos los procedimientos de servidores."},
+  {t:"f",s:"I left my last job because I ___ moving from Spain to Ireland. (be)",a:["was"],o:["am","were"],why:"Past continuous: I was moving.",es:"Dejé mi último trabajo porque me mudaba de España a Irlanda."},
+  {t:"f",s:"Ireland is my long-term home now, and I want to grow my ___ here.",a:["career"],o:["carrer","degree"],why:"career = trayectoria profesional (degree = título).",es:"Irlanda es ahora mi hogar y quiero desarrollar mi carrera aquí."},
+  {t:"c",s:"«Tell me about yourself.» Which is the best start?",a:["I have over seventeen years of experience in IT."],o:["I like football and films.","Uh… well… I don't know where to start."],why:"Start with your professional experience.",es:"Empieza con tu experiencia profesional."},
+  {t:"c",s:"«Why did you leave your last job?» Which answer is best?",a:["I was moving to Ireland, and I want to grow my career here."],o:["My boss was terrible.","Because the salary was very bad."],why:"Positive and short. Never criticise your last company.",es:"Positivo y corto. No critiques a tu empresa anterior."},
+  {t:"c",s:"At the end they ask: «Do you have any questions for us?» What do you say?",a:["Yes. What does a typical day look like in this role?"],o:["No, nothing.","How many holidays do I get?"],why:"Ask about the job. It shows interest.",es:"Pregunta sobre el puesto: demuestra interés."}
+ ]},
+{id:"server",title:"Story: fixing a server",es:"Historia: arreglar un servidor",
+ intro:"Your Intel answer «Problem solved», in STAR format. Use it for: «Tell me about a problem you solved» or «Tell me about a technical challenge».",
+ introEs:"Tu respuesta de Intel sobre un problema resuelto, en formato STAR. Sirve para «Tell me about a problem you solved» o «Tell me about a technical challenge».",
+ rules:[
+  {h:"S · Situation",en:"",es:"",ex:[["Once, at CMR Group, one of our servers wasn't working properly. It was a Dell PowerEdge.","Una vez, en CMR Group, uno de nuestros servidores no funcionaba bien. Era un Dell PowerEdge."]]},
+  {h:"T · Task",en:"",es:"",ex:[["I was responsible for the servers, so I had to find the problem and fix it.","Yo era el responsable de los servidores, así que tenía que encontrar el problema y arreglarlo."]]},
+  {h:"A · Action",en:"",es:"",ex:[["First, I checked the logs in the iDRAC. Then I found the faulty part. After that, I replaced it and tested the server.","Primero revisé los logs en la iDRAC. Luego encontré la pieza averiada. Después la cambié y probé el servidor."]]},
+  {h:"R · Result",en:"",es:"",ex:[["As a result, the server worked perfectly again.","Como resultado, el servidor volvió a funcionar perfectamente."]]},
+  {h:"Make it stronger",en:"Add real details if you remember them: which part failed, how long it took, how many users or services depended on that server.",
+   es:"Añade detalles reales si los recuerdas: qué pieza falló, cuánto tardaste y cuántos usuarios o servicios dependían del servidor. No inventes datos: en la entrevista te pueden preguntar más.",
+   ex:[["Pronunciation: iDRAC «ai-drak» · PowerEdge «páuer-ech» · faulty «fólti» · replaced «ripléist»",""]]}
+ ],
+ ex:[
+  {t:"f",s:"One of our servers ___ working properly. (not be)",a:["wasn't","was not"],o:["didn't","isn't"],why:"Past continuous negative: wasn't working.",es:"Uno de nuestros servidores no funcionaba bien."},
+  {t:"f",s:"I was responsible for the servers, so I ___ to fix it. (have)",a:["had"],o:["have","haved"],why:"Irregular: have → had.",es:"Era el responsable, así que tenía que arreglarlo."},
+  {t:"f",s:"First, I ___ the logs in the iDRAC. (check)",a:["checked"],o:["check","checking"],why:"check → checked (said «chekt»).",es:"Primero revisé los logs en la iDRAC."},
+  {t:"f",s:"Then I ___ the faulty part. (find)",a:["found"],o:["finded","find"],why:"Irregular: find → found.",es:"Luego encontré la pieza averiada."},
+  {t:"f",s:"After that, I ___ it. (replace)",a:["replaced"],o:["replace","replacing"],why:"replace → replaced (said «ripléist»).",es:"Después la cambié."},
+  {t:"f",s:"I ___ the server again. (test)",a:["tested"],o:["test","tests"],why:"test → tested (said «téstid»).",es:"Probé el servidor de nuevo."},
+  {t:"c",s:"«I checked the logs in the iDRAC.» Which part is this?",a:["Action"],why:"A step you did: Action.",es:"Un paso que hiciste: Action."},
+  {t:"c",s:"«It was a Dell PowerEdge.» Which part is this?",a:["Situation"],why:"Context: Situation.",es:"Contexto: Situation."},
+  {t:"c",s:"«The server worked perfectly again.» Which part is this?",a:["Result"],why:"How it ended: Result.",es:"Cómo terminó: Result."},
+  {t:"c",s:"What comes after «First, I checked the logs in the iDRAC»?",a:["Then I found the faulty part."],o:["One of our servers wasn't working properly.","I was responsible for the servers."],why:"Action steps in order: check → find → replace.",es:"Los pasos en orden: revisar → encontrar → cambiar."}
+ ]},
+{id:"docs",title:"Story: documenting procedures",es:"Historia: documentar procedimientos",
+ intro:"Your Intel answer about strengths, as a STAR story. Use it for: «Tell me about a time you were proactive» or «Tell me about a time you improved a process». Change any detail that wasn't exactly like this.",
+ introEs:"Tu respuesta de Intel sobre fortalezas, como historia STAR. Sirve para «Tell me about a time you were proactive» o «…you improved a process». Cambia cualquier detalle que no fuera exactamente así.",
+ rules:[
+  {h:"S · Situation",en:"",es:"",ex:[["At CMR Group, our team didn't have all the server procedures written down.","En CMR Group, el equipo no tenía todos los procedimientos de servidores por escrito."]]},
+  {h:"T · Task",en:"",es:"",ex:[["I wanted the team to solve problems faster.","Quería que el equipo resolviera los problemas más rápido."]]},
+  {h:"A · Action",en:"",es:"",ex:[["So I documented all our server procedures step by step, and I shared them with the team.","Así que documenté todos los procedimientos de servidores paso a paso y los compartí con el equipo."]]},
+  {h:"R · Result",en:"",es:"",ex:[["As a result, the team could solve problems faster.","Como resultado, el equipo podía resolver los problemas más rápido."]]},
+  {h:"Make it stronger",en:"If you can, add a real example: which procedure, how many documents, or how much time it saved.",
+   es:"Si puedes, añade un ejemplo real: qué procedimiento, cuántos documentos o cuánto tiempo se ahorró. Solo datos que sean verdad.",
+   ex:[["Pronunciation: procedures «prosíyers» · documented «dókiumentid» · proactive «proáktiv»",""]]}
+ ],
+ ex:[
+  {t:"f",s:"Our team ___ have all the procedures written down. (not)",a:["didn't","did not"],o:["doesn't","wasn't"],why:"Past negative: didn't have.",es:"El equipo no tenía todos los procedimientos por escrito."},
+  {t:"f",s:"I wanted the team ___ solve problems faster.",a:["to"],o:["for","that"],why:"want + someone + to + verb.",es:"Quería que el equipo resolviera los problemas más rápido."},
+  {t:"f",s:"So I ___ all our server procedures. (document)",a:["documented"],o:["document","documentated"],why:"document → documented (said «dókiumentid»).",es:"Así que documenté todos los procedimientos."},
+  {t:"f",s:"I ___ them with the team. (share)",a:["shared"],o:["share","sharing"],why:"share → shared.",es:"Los compartí con el equipo."},
+  {t:"f",s:"As a result, the team ___ solve problems faster.",a:["could"],o:["can","could to"],why:"Past of can: could (+ base verb).",es:"Como resultado, el equipo podía resolver los problemas más rápido."},
+  {t:"c",s:"«I documented all our server procedures step by step.» Which part is this?",a:["Action"],why:"What you did: Action.",es:"Lo que hiciste: Action."},
+  {t:"c",s:"«I wanted the team to solve problems faster.» Which part is this?",a:["Task"],why:"Your goal: Task.",es:"Tu objetivo: Task."},
+  {t:"c",s:"Which sentence is correct?",a:["I'm very proactive."],o:["I'm very proactived.","I am proactive very."],why:"proactive is an adjective: I'm very proactive.",es:"Soy muy proactivo."}
+ ]},
+{id:"examples",title:"Example stories to adapt",es:"Historias de ejemplo para adaptar",
+ intro:"Three model stories for common questions. These are EXAMPLES, not your real experience: change the details to something that really happened to you.",
+ introEs:"Tres historias modelo para preguntas frecuentes. Son EJEMPLOS, no tu experiencia real: cambia los detalles por algo que te pasó de verdad. Lo útil aquí es la estructura y las frases.",
+ rules:[
+  {h:"«Tell me about a time you worked under pressure.»",en:"",es:"",ex:[
+   ["S: At my last job, the email service stopped working on a busy Monday morning.","En mi último trabajo, el servicio de correo dejó de funcionar un lunes por la mañana con mucho trabajo."],
+   ["T: I had to restore it quickly, because nobody could work.","Tenía que restaurarlo rápido, porque nadie podía trabajar."],
+   ["A: First, I checked the monitoring alerts. Then I found that a disk was full. I deleted old log files and restarted the service. I also kept the users updated.","Primero revisé las alertas. Luego vi que un disco estaba lleno. Borré logs viejos y reinicié el servicio. También mantuve informados a los usuarios."],
+   ["R: As a result, the service was back in less than an hour. After that, I set up an alert for disk space.","Como resultado, el servicio volvió en menos de una hora. Después configuré una alerta de espacio en disco."]]},
+  {h:"«Tell me about a time you worked in a team.»",en:"",es:"",ex:[
+   ["S: We had to move our servers to a new data centre in one weekend.","Teníamos que mover nuestros servidores a un nuevo centro de datos en un fin de semana."],
+   ["T: My job was to organise the cabling with two colleagues.","Mi trabajo era organizar el cableado con dos compañeros."],
+   ["A: First, we planned the work together. I labelled every cable and created a checklist. During the move, I checked each server with my colleagues.","Primero planificamos el trabajo juntos. Etiqueté cada cable y creé una checklist. Durante el traslado, revisé cada servidor con mis compañeros."],
+   ["R: In the end, all the servers were online on Monday morning.","Al final, todos los servidores estaban en línea el lunes por la mañana."]]},
+  {h:"«Tell me about a mistake you made.»",en:"",es:"",ex:[
+   ["S: Once, I installed an update on a server without checking the change calendar.","Una vez instalé una actualización en un servidor sin revisar el calendario de cambios."],
+   ["T: I had to fix the problem and tell my manager.","Tenía que arreglar el problema y decírselo a mi jefe."],
+   ["A: First, I rolled back the update. Then I told my manager what happened. After that, I followed the change process for every update.","Primero revertí la actualización. Luego le conté a mi jefe lo que pasó. Después seguí el proceso de cambios en cada actualización."],
+   ["R: The server was down for only ten minutes, and I learned to always check the change calendar first.","El servidor estuvo caído solo diez minutos, y aprendí a revisar siempre el calendario de cambios primero."]]},
+  {h:"Tip for the «mistake» question",en:"Choose a small, real mistake. Focus on how you fixed it and what you learned. Never say «I never make mistakes».",
+   es:"Elige un error pequeño y real. Céntrate en cómo lo arreglaste y qué aprendiste. Nunca digas «I never make mistakes».",
+   ex:[]}
+ ],
+ ex:[
+  {t:"f",s:"Then I ___ that a disk was full. (find)",a:["found"],o:["finded","find"],why:"Irregular: find → found.",es:"Luego vi que un disco estaba lleno."},
+  {t:"f",s:"I ___ old log files and restarted the service. (delete)",a:["deleted"],o:["delete","deleting"],why:"delete → deleted (said «dilítid»).",es:"Borré logs viejos y reinicié el servicio."},
+  {t:"f",s:"I also ___ the users updated. (keep)",a:["kept"],o:["keeped","keep"],why:"Irregular: keep → kept.",es:"También mantuve informados a los usuarios."},
+  {t:"f",s:"After that, I ___ up an alert for disk space. (set)",a:["set"],o:["setted","sets"],why:"Irregular: set → set (same form).",es:"Después configuré una alerta de espacio en disco."},
+  {t:"f",s:"I ___ every cable and created a checklist. (label)",a:["labelled","labeled"],o:["label","labelling"],why:"label → labelled (UK) / labeled (US).",es:"Etiqueté cada cable y creé una checklist."},
+  {t:"f",s:"First, I rolled ___ the update.",a:["back"],o:["up","out"],why:"roll back = undo a change (revertir).",es:"Primero revertí la actualización."},
+  {t:"f",s:"Then I ___ my manager what happened. (tell)",a:["told"],o:["said","telled"],why:"tell + person → told my manager.",es:"Luego le conté a mi jefe lo que pasó."},
+  {t:"c",s:"«I had to restore it quickly, because nobody could work.» Which part is this?",a:["Task"],why:"Your goal or responsibility: Task.",es:"Tu objetivo: Task."},
+  {t:"c",s:"«In the end, all the servers were online on Monday morning.» Which part is this?",a:["Result"],why:"How it ended: Result.",es:"Cómo terminó: Result."},
+  {t:"c",s:"«Tell me about a mistake you made.» Which answer is best?",a:["A small real mistake, how I fixed it and what I learned."],o:["I never make mistakes.","A big mistake that I didn't fix."],why:"They want to see honesty and learning.",es:"Quieren ver honestidad y aprendizaje."}
+ ]}
+];
+T.forEach(t=>t.ex.forEach(x=>{if(!x.o)x.o=STEP.filter(v=>v!==x.a[0])}));
+const MQ=[
+ ["Tell me about yourself.","Háblame de ti."],
+ ["Why do you want to work here?","¿Por qué quieres trabajar aquí?"],
+ ["What are your strengths?","¿Cuáles son tus fortalezas?"],
+ ["Why did you leave your last job?","¿Por qué dejaste tu último trabajo?"],
+ ["Tell me about a problem you solved.","Cuéntame un problema que resolviste."],
+ ["Tell me about a time you worked under pressure.","Cuéntame una vez que trabajaste bajo presión."],
+ ["Tell me about a time you worked in a team.","Cuéntame una vez que trabajaste en equipo."],
+ ["Tell me about a mistake you made.","Cuéntame un error que cometiste."],
+ ["Where do you see yourself in five years?","¿Dónde te ves dentro de cinco años?"],
+ ["Do you have any questions for us?","¿Tienes alguna pregunta para nosotros?"]
+];
+// Common mistakes the checker looks for: [regex, message]
+const CHK=[
+ [/\bI am (feel|agree|think|work|like|want|need|have|know)\b/i,"«I am + verb»: say «I feel», «I agree»… without «am»."],
+ [/\bone people\b/i,"«one people» → «someone» or «one person»."],
+ [/\bsince \d+ years\b/i,"«since 17 years» → «for 17 years» (I have worked … for 17 years)."],
+ [/\b(prefer|want|need|decided?) (approach|work|find|use|learn|move)\b/i,"Two verbs together: add «to» (I prefer to approach, I want to find)."],
+ [/\bdidn'?t \w+(?<!e)ed\b/i,"After «didn't», use the base verb (didn't test, not didn't tested)."],
+ [/\bmy biggest strengths is\b/i,"«my biggest strengths is» → «my biggest strength is» or «one of my strengths is»."],
+ [/\bpowered cable/i,"«powered cable» → «power cable»."],
+ [/\b(uh|uhm|ehh?)\b/i,"Replace «uh» with a phrase: «Let me think…»."]
+];
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().replace(/[’`´]/g,"'").replace(/[.,!?¡¿]/g,'').replace(/\s+/g,' ').trim();
+const label=o=>o;
+const blank=s=>esc(s).replace(/___/g,'<span class="blank"></span>');
+const shuf=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
+let S={};try{S=JSON.parse(localStorage.getItem('interview-v1')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('interview-v1',JSON.stringify(S))}catch(e){}};
+const TOTAL=T.reduce((n,t)=>n+t.ex.length,0);
+const doneIn=t=>t.ex.filter((_,k)=>S[t.id+'-'+k]).length;
+function prog(){const n=T.reduce((a,t)=>a+doneIn(t),0);$('pn').textContent=n;$('pt').textContent=TOTAL;$('pb').style.width=(n/TOTAL*100)+'%';drawTabs()}
+
+// Spanish help
+const tg=$('es-toggle');
+let esOn=false;try{esOn=localStorage.getItem('interview-es')==='1'}catch(e){}
+const setEs=v=>{esOn=v;tg.checked=v;document.body.classList.toggle('es-on',v);try{localStorage.setItem('interview-es',v?'1':'0')}catch(e){}};
+setEs(esOn);tg.addEventListener('change',()=>setEs(tg.checked));
+
+let view=T[0].id;
+try{const h=location.hash.slice(1);if(h==='quiz'||h==='mine'||T.some(t=>t.id===h))view=h}catch(e){}
+function drawTabs(){
+ $('tabs').innerHTML=T.map(t=>`<button role="tab" data-v="${t.id}" aria-selected="${view===t.id}">${esc(t.title)}<small>${doneIn(t)}/${t.ex.length}</small></button>`).join('')+`<button role="tab" data-v="mine" aria-selected="${view==='mine'}">✍ Your answers</button><button role="tab" data-v="quiz" aria-selected="${view==='quiz'}">Mixed quiz</button>`;
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;try{history.replaceState(null,'','#'+view)}catch(e){}drawTabs();render();window.scrollTo(0,0)});
+
+function ruleHTML(r){
+ return `<div class="rule"><h4>${esc(r.h)}</h4>${r.en?`<p>${esc(r.en)}</p>`:''}${r.es?`<p class="es esx">${esc(r.es)}</p>`:''}${r.html||''}
+ ${(r.ex||[]).map(e=>`<div class="ex">${esc(e[0])}${e[1]?`<em class="es">${esc(e[1])}</em>`:''}</div>`).join('')}
+ ${(r.mis||[]).map(m=>`<div class="mis"><span class="x">✗ ${esc(m[0])}</span><span class="v">✓ ${esc(m[1])}</span></div>`).join('')}</div>`}
+function exHTML(t,x,k){
+ const id=t.id+'-'+k,d=S[id];
+ const body=x.t==='f'
+  ?`<form class="row" data-id="${id}"><input id="a-${id}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer ${k+1}" class="${d?'ok':''}"><button class="btn">Check</button><button type="button" class="ghost" data-show="${id}">Show answer</button></form>`
+  :`<div class="opts" data-id="${id}">${shuf([x.a[0],...x.o]).map(o=>`<button data-o="${esc(o)}">${esc(label(o))}</button>`).join('')}</div>`;
+ return `<div class="q${d?' done':''}" id="q-${id}"><p>${k+1}. ${blank(x.s)}</p><small class="es">${esc(x.es)}</small>${body}<div class="fb" id="f-${id}"></div><div id="w-${id}"></div></div>`}
+const find=id=>{const i=id.lastIndexOf('-');const t=T.find(t=>t.id===id.slice(0,i));return [t,t.ex[+id.slice(i+1)]]};
+function result(id,ok,x){
+ const fb=$('f-'+id);fb.className='fb '+(ok?'ok':'bad');
+ fb.textContent=ok?'Correct!':'Not quite. Try again.';
+ if(ok){$('w-'+id).innerHTML=`<div class="why">${esc(x.why)}</div>`;S[id]=1;save();$('q-'+id).classList.add('done');prog()}
+}
+function render(){
+ const m=$('main');
+ const at=$('tabs').querySelector('[aria-selected=true]');if(at){const n=$('tabs');n.scrollLeft=at.offsetLeft-n.clientWidth/2+at.offsetWidth/2}
+ if(view==='mine'){m.innerHTML=mineHTML();MQ.forEach((_,i)=>chk(i));return}
+ if(view==='quiz'){m.innerHTML='<h2>Mixed quiz</h2><p class="lead">10 random questions from all sections.</p><div class="qbox" id="qbox"></div>';newQuiz();return}
+ const t=T.find(t=>t.id===view);
+ m.innerHTML=`<h2>${esc(t.title)}</h2><p class="lead">${esc(t.intro)}</p><p class="es esx">${esc(t.introEs)}</p>
+ <h3 class="sec">Learn</h3>${t.rules.map(ruleHTML).join('')}
+ <h3 class="sec">Practice</h3>${t.ex.map((x,k)=>exHTML(t,x,k)).join('')}
+ <button class="btn ghost" id="reset">Reset this topic</button>`;
+ $('reset').onclick=()=>{t.ex.forEach((_,k)=>delete S[t.id+'-'+k]);save();prog();render()};
+}
+$('main').addEventListener('submit',e=>{
+ e.preventDefault();const id=e.target.dataset.id,[,x]=find(id),inp=$('a-'+id);
+ const ok=x.a.some(a=>norm(a)===norm(inp.value));inp.className=ok?'ok':'bad';result(id,ok,x);
+});
+$('main').addEventListener('click',e=>{
+ const s=e.target.closest('[data-show]');
+ if(s){const id=s.dataset.show,[,x]=find(id);const fb=$('f-'+id);fb.className='fb';fb.textContent='Answer: '+x.a.join(' / ');$('w-'+id).innerHTML=`<div class="why">${esc(x.why)}</div>`;return}
+ const o=e.target.closest('.q .opts button');
+ if(o){const box=o.parentElement,id=box.dataset.id,[,x]=find(id);const ok=o.dataset.o===x.a[0];
+  o.classList.add(ok?'ok':'bad');if(ok)box.querySelectorAll('button').forEach(b=>b.disabled=true);result(id,ok,x)}
+});
+
+// Your answers
+let M={};try{M=JSON.parse(localStorage.getItem('interview-mine')||'{}')}catch(e){}
+function mineHTML(){
+ return `<h2>Your answers</h2><p class="lead">Write your own answer to each question, then read it out loud. Aim for one to two minutes (about 120–250 words). Your text is saved in this browser only.</p>
+ <p class="es esx">Escribe tu respuesta, luego léela en voz alta. Apunta a 1–2 minutos (unas 120–250 palabras para las historias STAR; «Tell me about yourself» puede ser más corta). Se guarda solo en este navegador. El detector marca algunos de tus errores típicos, pero no los encuentra todos.</p>`+
+ MQ.map((q,i)=>`<div class="q"><p><b>${i+1}. ${esc(q[0])}</b></p><small class="es">${esc(q[1])}</small><textarea id="m${i}" data-m="${i}" rows="6" aria-label="Your answer">${esc(M[i]||'')}</textarea><div class="mc" id="mc${i}"></div></div>`).join('')}
+function chk(i){
+ const t=(M[i]||'').trim(),n=t?t.split(/\s+/).length:0,out=$('mc'+i);if(!out)return;
+ const w=CHK.filter(c=>c[0].test(t)).map(c=>`<li>${esc(c[1])}</li>`).join('');
+ out.innerHTML=`<span class="wc">${n} words · about ${Math.max(0,Math.round(n/130*60))} seconds</span>${w?`<ul class="warn">${w}</ul>`:(n?'<span class="okm"> · No common mistakes found ✓</span>':'')}`}
+$('main').addEventListener('input',e=>{const a=e.target.closest('[data-m]');if(!a)return;const i=+a.dataset.m;M[i]=a.value;try{localStorage.setItem('interview-mine',JSON.stringify(M))}catch(x){}chk(i)});
+
+// Quiz
+let Q=null;
+function newQuiz(){const pool=[];T.forEach(t=>t.ex.forEach(x=>pool.push({t,x})));Q={list:shuf(pool).slice(0,10),n:0,score:0};drawQ()}
+function drawQ(){
+ const b=$('qbox');
+ if(Q.n>=Q.list.length){b.innerHTML=`<p class="big">${Q.score}/10</p><p>${Q.score>=8?'Great job!':Q.score>=5?'Good progress. Review the topics you missed.':'Review the rules and try again.'}</p><button class="btn" id="again">Play again</button>`;$('again').onclick=newQuiz;return}
+ const {t,x}=Q.list[Q.n];let answered=false;
+ b.innerHTML=`<div class="qmeta"><span>Question ${Q.n+1} of 10 · ${esc(t.title)}</span><span>Score: ${Q.score}</span></div>
+ <p class="qs">${blank(x.s)}</p><small class="es" style="color:var(--mute)">${esc(x.es)}</small>
+ <div class="opts">${shuf([x.a[0],...x.o]).map(o=>`<button data-o="${esc(o)}">${esc(label(o))}</button>`).join('')}</div>
+ <p class="fb" id="qfb"></p><div id="qwhy"></div><button class="btn" id="qnext" hidden>Next</button>`;
+ b.querySelector('.opts').onclick=e=>{const o=e.target.closest('button');if(!o||answered)return;answered=true;
+  const ok=o.dataset.o===x.a[0];if(ok)Q.score++;
+  b.querySelectorAll('.opts button').forEach(y=>{if(y.dataset.o===x.a[0])y.classList.add('ok');else if(y===o)y.classList.add('bad')});
+  $('qfb').className='fb '+(ok?'ok':'bad');$('qfb').textContent=ok?'Correct!':'The answer was: '+label(x.a[0]);
+  $('qwhy').innerHTML=`<div class="why">${esc(x.why)}</div>`;
+  $('qnext').hidden=false;$('qnext').focus()};
+ $('qnext').onclick=()=>{Q.n++;drawQ()};
+}
+prog();render();
+}
+</script>
+</body>
+</html>

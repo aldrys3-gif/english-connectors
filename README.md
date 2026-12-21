@@ -8,6 +8,7 @@ Small web apps to practise English. Nothing to install: open the links in any br
 |---|---|
 | 50 English connectors | **https://aldrys3-gif.github.io/english-connectors/** |
 | Grammar practice | **https://aldrys3-gif.github.io/english-connectors/grammar/** |
+| Job interview English (STAR) | **https://aldrys3-gif.github.io/english-connectors/interview/** |
 
 ## 50 English connectors (`/`)
 
@@ -30,6 +31,13 @@ Topics so far:
 10. Confusing words: make/do, say/tell, watch/wash, borrow/lend, remember/remind, hear/listen, false friends.
 
 Each topic has rules with examples, common mistakes (✗ / ✓), and practice exercises (fill in the blank and multiple choice). Includes a mixed quiz across all topics.
+
+## Job interview English (`/interview/`)
+
+- The STAR method (Situation, Task, Action, Result): rules, useful phrases, exercises.
+- Key answers for common questions (about me, why this company, strengths, why I left, questions to ask).
+- Two personal STAR stories (fixing a server, documenting procedures) and three example stories to adapt.
+- **Your answers**: write your own answer to 10 common questions. Saved in the browser, with word count, speaking time, and an automatic check for common mistakes.
 
 ## Common features
 
