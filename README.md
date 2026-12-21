@@ -24,6 +24,10 @@ Topics so far:
 4. Singular, plural & uncountable: people/someone, strengths, advice/information/software, many/much, a few/a little.
 5. Present Perfect vs Past Simple: have + participle, for/since, experience vs finished time.
 6. Questions: word order, do/does/did, subject questions, polite questions, asking to repeat.
+7. Data centre & IT vocabulary: hardware, RAID and reliability, work processes, with pronunciation.
+8. Phrasal verbs: set up, back up, look into, figure out, run out of… and where «it» goes.
+9. Prepositions: in / on / at for time and place, for/since/during/ago, by bus, arrive in/at, fixed combinations.
+10. Confusing words: make/do, say/tell, watch/wash, borrow/lend, remember/remind, hear/listen, false friends.
 
 Each topic has rules with examples, common mistakes (✗ / ✓), and practice exercises (fill in the blank and multiple choice). Includes a mixed quiz across all topics.
 

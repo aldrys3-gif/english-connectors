@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>English grammar practice</title>
-<meta name="claude:search" content="Practice app for English grammar topics: Past Simple, articles (a, an, the), verb patterns (to + verb, verb + -ing), singular, plural and uncountable nouns, Present Perfect vs Past Simple, and questions. Each topic has rules with examples, common mistakes, and practice exercises (fill in the blank and multiple choice). Optional Spanish help, a mixed quiz and saved progress.">
+<meta name="claude:search" content="Practice app for English grammar topics: Past Simple, articles (a, an, the), verb patterns (to + verb, verb + -ing), singular, plural and uncountable nouns, Present Perfect vs Past Simple, questions, data centre and IT vocabulary, phrasal verbs, prepositions, and confusing words. Each topic has rules with examples, common mistakes, and practice exercises (fill in the blank and multiple choice). Optional Spanish help, a mixed quiz and saved progress.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -29,6 +29,7 @@ nav{display:flex;gap:8px;padding-bottom:16px;flex-wrap:wrap}
 nav button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:9px 18px;min-height:44px;font-weight:600}
 nav button[aria-selected=true]{background:var(--sun);color:#121633;border-color:var(--sun)}
 nav small{font-weight:400;opacity:.8;margin-left:4px}
+@media (max-width:640px){nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 16px}nav button{white-space:nowrap;flex:none}}
 main{padding:22px 0 110px}
 h2{font-size:26px;margin:8px 0 4px;color:var(--blue)}
 h3.sec{font-size:20px;margin:30px 0 10px}
@@ -364,8 +365,165 @@ const T=[
   {t:"f",s:"___ is the server room? It's on the second floor.",a:["where"],o:["what","who"],why:"The answer is a place: where.",es:"¿Dónde está la sala de servidores? Está en la segunda planta."},
   {t:"f",s:"___ do you prefer, Linux or Windows?",a:["which","what"],o:["who","where"],why:"Choosing between options: which (what is also used).",es:"¿Qué prefieres, Linux o Windows?"},
   {t:"f",s:"___ often do you make backups?",a:["how"],o:["what","when"],why:"How often = frequency (¿con qué frecuencia?).",es:"¿Con qué frecuencia haces copias de seguridad?"}
+ ]},
+{id:"vocab",title:"Data centre & IT vocabulary",es:"Vocabulario de data centre e IT",
+ intro:"Key words for data centre and IT support jobs, with what they mean and how to say them.",
+ introEs:"Palabras clave para entrevistas y trabajos de data centre. La columna «Say it» es la pronunciación aproximada escrita en español.",
+ rules:[
+  {h:"1. Hardware and the rack",en:"Words for installing and handling equipment.",es:"Palabras para instalar y manipular equipos.",
+   html:VT([["rack and stack","install equipment in a rack and connect it","rák-en-sták"],["rails","metal guides that hold a server in the rack","réils"],["cage nut","square nut that clips into the rack holes","kéich nat"],["asset tag","company label with an inventory number","áset tag"],["serial number","the manufacturer's unique number","sírial námber"],["hot-swappable","can be replaced while the system is running","jot-suópabol"],["aisle","the corridor between rows of racks (the s is silent)","áil"],["exhaust","hot air coming out of the back of the equipment","igsóst"],["wrist strap","band you wear to avoid static electricity (the w is silent)","rist strap"],["grounding","connecting to earth to discharge static","gráunding"],["firmware","software inside a device that controls the hardware","férmuer"]])},
+  {h:"2. Storage and reliability",en:"Words about disks, RAID and keeping systems running.",es:"Palabras sobre discos, RAID y disponibilidad.",
+   html:VT([["RAID","several disks working together","réid"],["mirroring","the same data on two disks (RAID 1)","míroring"],["striping","data split across disks for speed (RAID 0)","stráiping"],["parity","extra data used to rebuild a failed disk (RAID 5)","páriti"],["redundancy","a spare component ready if one fails","ridándansi"],["uptime / downtime","time a system works / doesn't work","áptaim / dáuntaim"],["reliable","you can trust it to work","riláiabol"]])},
+  {h:"3. Work and processes",en:"Words for tickets, shifts and problems.",es:"Palabras para tickets, turnos y problemas.",
+   html:VT([["troubleshoot","find and fix a problem step by step","trábolshut"],["escalate","pass a problem to a higher level","éskaleit"],["handover","information you give the next shift","jándouver"],["diagnostics","tests to find what is wrong","daiagnóstiks"],["compatible","works together with something else","kompátibol"],["priority","how urgent something is","praióriti"],["colleague","a person you work with","kólig"]])},
+  {h:"4. Careful with these",en:"Common mistakes with IT words.",es:"Errores comunes con palabras de IT.",
+   ex:[["server = a machine (servidor) · service = a program running on it (servicio)","«sérver» / «sérvis»"],["fibre (UK) · fiber (US)","Irlanda usa la forma británica: fibre."]],
+   mis:[["powered cable","power cable"],["the servers is down","the server is down / the servers are down"]]}
+ ],
+ ex:[
+  {t:"c",s:"A disk you can replace while the server is running is ___.",a:["hot-swappable"],o:["redundant","compatible"],why:"hot-swappable = replaceable without turning the system off.",es:"Un disco que puedes cambiar con el servidor encendido es hot-swappable."},
+  {t:"c",s:"RAID 1 copies the same data to two disks. This is called ___.",a:["mirroring"],o:["striping","parity"],why:"mirroring = the same data on two disks.",es:"RAID 1 copia los mismos datos en dos discos: mirroring."},
+  {t:"c",s:"RAID 0 splits data across disks for speed. This is called ___.",a:["striping"],o:["mirroring","parity"],why:"striping = data split across disks.",es:"RAID 0 reparte los datos entre discos: striping."},
+  {t:"c",s:"RAID 5 uses ___ to rebuild a failed disk.",a:["parity"],o:["mirroring","grounding"],why:"parity = extra data used to rebuild a disk.",es:"RAID 5 usa paridad para reconstruir un disco averiado."},
+  {t:"c",s:"Having a spare component ready if one fails is ___.",a:["redundancy"],o:["downtime","priority"],why:"redundancy = a backup component.",es:"Tener un componente de reserva es redundancia."},
+  {t:"c",s:"The time a system is not working is ___.",a:["downtime"],o:["uptime","handover"],why:"downtime = time it is down.",es:"El tiempo que un sistema no funciona es downtime."},
+  {t:"c",s:"If you can't fix a problem, you ___ it to the next level.",a:["escalate"],o:["troubleshoot","label"],why:"escalate = pass to a higher level.",es:"Si no puedes resolverlo, lo escalas al siguiente nivel."},
+  {t:"c",s:"To find and fix a problem step by step is to ___.",a:["troubleshoot"],o:["escalate","mirror"],why:"troubleshoot = diagnose and fix.",es:"Encontrar y arreglar un problema paso a paso."},
+  {t:"c",s:"The corridor between two rows of racks is the ___.",a:["aisle"],o:["cage","rail"],why:"aisle (said «ail») = corridor.",es:"El pasillo entre dos filas de racks."},
+  {t:"c",s:"You wear a ___ to avoid electrostatic discharge.",a:["wrist strap"],o:["asset tag","cage nut"],why:"wrist strap = anti-static band.",es:"Te pones una pulsera antiestática."},
+  {t:"c",s:"The company label with the inventory number is the ___.",a:["asset tag"],o:["serial number","hostname"],why:"asset tag = company's label. Serial number = manufacturer's number.",es:"La etiqueta de inventario de la empresa."},
+  {t:"c",s:"At the end of your shift, you give a ___ to the next engineer.",a:["handover"],o:["downtime","rack"],why:"handover = information for the next shift.",es:"Al final del turno haces el traspaso al siguiente técnico."},
+  {t:"c",s:"Software inside a device that controls the hardware is ___.",a:["firmware"],o:["hardware","interface"],why:"firmware = software inside the device.",es:"El software dentro de un dispositivo es firmware."},
+  {t:"c",s:"The hot air that comes out of the back of a server is the ___.",a:["exhaust"],o:["intake","aisle"],why:"exhaust = hot air out. intake = cold air in.",es:"El aire caliente que sale por detrás es el exhaust."},
+  {t:"c",s:"Installing equipment in a rack and connecting it is called ___.",a:["rack and stack"],o:["stack and rack","rack and pack"],why:"The fixed expression is «rack and stack».",es:"Instalar y conectar equipos en el rack."},
+  {t:"c",s:"Which sentence is correct?",a:["Plug in the power cable."],o:["Plug in the powered cable.","Plug in the power's cable."],why:"power cable: power works like an adjective, no -ed.",es:"Conecta el cable de alimentación."},
+  {t:"c",s:"Which word means «servidores»?",a:["servers"],o:["services","serves"],why:"server = machine; service = program.",es:"server = servidor; service = servicio."}
+ ]},
+{id:"phrasal",title:"Phrasal verbs",es:"Phrasal verbs",
+ intro:"A phrasal verb is a verb + a small word (up, out, in, off…). The small word changes the meaning completely.",
+ introEs:"Verbo + partícula (up, out, in, off…). La partícula cambia el significado. Los nativos los usan todo el tiempo, sobre todo en el trabajo.",
+ rules:[
+  {h:"1. At work and in IT",en:"These are very common in IT jobs.",es:"Muy comunes en trabajos de IT.",
+   html:VT([["set up","prepare and configure","configurar, montar"],["back up","make a copy of data","hacer copia de seguridad"],["shut down","turn off completely","apagar"],["log in / log out","enter / leave a system","iniciar / cerrar sesión"],["look into","investigate","investigar, revisar"],["figure out","understand, find the answer","averiguar, entender"],["sort out","fix, solve","resolver, arreglar"],["run out of","have no more","quedarse sin"],["get back to","reply later","volver a contactar"],["follow up","check later, contact again","hacer seguimiento"],["take over","take responsibility from someone","hacerse cargo"],["go through","check step by step","repasar, revisar"],["fill in / fill out","complete a form","rellenar"]],["Phrasal verb","Meaning","Español"])},
+  {h:"2. Everyday life",en:"Common in daily conversation.",es:"Comunes en la vida diaria.",
+   html:VT([["look for","try to find","buscar"],["pick up","collect someone or something","recoger"],["give up","stop trying","rendirse, dejar"],["find out","discover information","enterarse, descubrir"],["get up","leave your bed","levantarse"],["catch up","talk about recent news / reach the same level","ponerse al día"]],["Phrasal verb","Meaning","Español"])},
+  {h:"3. Where does «it» go?",en:"With many phrasal verbs, a pronoun (it, them, me) goes in the middle: turn it off, set it up, back them up.",
+   es:"Con muchos phrasal verbs, el pronombre va en medio: turn it off (no «turn off it»).",
+   ex:[["Turn it off, please.","Apágalo, por favor."],["I set it up yesterday.","Lo configuré ayer."]],
+   mis:[["turn off it","turn it off"],["set up it","set it up"]]},
+  {h:"4. Noun or verb?",en:"Some phrasal verbs become nouns written as one word: to back up (verb) → a backup (noun); to set up → a setup; to log in → a login.",
+   es:"Verbo separado, sustantivo junto: I back up the data (verbo) / The backup failed (sustantivo).",
+   ex:[["I back up the database every night.","Hago copia de la base de datos cada noche."],["The backup failed.","La copia de seguridad falló."]]}
+ ],
+ ex:[
+  {t:"f",s:"Can you ___ up the new laptop for the new employee?",a:["set"],o:["put","make"],why:"set up = prepare and configure.",es:"¿Puedes configurar el portátil para el nuevo empleado?"},
+  {t:"f",s:"Don't forget to ___ up your files before the update.",a:["back"],o:["set","give"],why:"back up = make a copy.",es:"No olvides hacer copia de tus archivos antes de la actualización."},
+  {t:"f",s:"Please shut ___ the server before you move it.",a:["down"],o:["off","out"],why:"shut down = turn off completely.",es:"Apaga el servidor antes de moverlo."},
+  {t:"f",s:"I'll look ___ the problem and get back to you.",a:["into"],o:["for","after"],why:"look into = investigate.",es:"Revisaré el problema y te digo algo."},
+  {t:"f",s:"I couldn't figure ___ why the service stopped.",a:["out"],o:["up","in"],why:"figure out = understand, find the answer.",es:"No pude averiguar por qué se paró el servicio."},
+  {t:"f",s:"We ran ___ of disk space.",a:["out"],o:["off","down"],why:"run out of = have no more.",es:"Nos quedamos sin espacio en disco."},
+  {t:"f",s:"I'll get back ___ you tomorrow.",a:["to"],o:["at","for"],why:"get back to someone = reply later.",es:"Te contesto mañana."},
+  {t:"f",s:"Please fill ___ this form.",a:["in","out"],o:["up","on"],why:"fill in (UK) or fill out (US): both are correct.",es:"Rellena este formulario, por favor."},
+  {t:"f",s:"I'm looking ___ a job in IT.",a:["for"],o:["into","after"],why:"look for = try to find.",es:"Estoy buscando trabajo en IT."},
+  {t:"f",s:"Can you pick me ___ at the station?",a:["up"],o:["out","on"],why:"pick up = collect.",es:"¿Me puedes recoger en la estación?"},
+  {t:"f",s:"Don't give ___. Your English is improving.",a:["up"],o:["out","in"],why:"give up = stop trying.",es:"No te rindas. Tu inglés está mejorando."},
+  {t:"f",s:"Let's go ___ the checklist together.",a:["through"],o:["over","into"],why:"go through = check step by step. (go over is also possible.)",es:"Repasemos la checklist juntos."},
+  {t:"f",s:"Can you take ___ the project while I'm on holiday?",a:["over"],o:["up","off"],why:"take over = take responsibility.",es:"¿Puedes hacerte cargo del proyecto mientras estoy de vacaciones?"},
+  {t:"f",s:"I'll follow ___ with an email.",a:["up"],o:["out","on"],why:"follow up = contact again later.",es:"Haré seguimiento con un correo."},
+  {t:"f",s:"We need to sort ___ this issue today.",a:["out"],o:["up","off"],why:"sort out = fix, solve.",es:"Tenemos que resolver este problema hoy."},
+  {t:"c",s:"Which sentence is correct?",a:["Turn it off, please."],o:["Turn off it, please.","Turn it of, please."],why:"The pronoun goes in the middle: turn it off. (of ≠ off)",es:"Apágalo, por favor."},
+  {t:"c",s:"Which sentence is correct?",a:["The backup failed last night."],o:["The back up failed last night.","The backed up failed last night."],why:"Noun: backup (one word).",es:"La copia de seguridad falló anoche."}
+ ]},
+{id:"prep",title:"Prepositions: in / on / at",es:"Preposiciones",
+ intro:"Spanish uses «en» for almost everything. English uses in, on or at depending on the type of time or place.",
+ introEs:"En español casi todo es «en». En inglés depende: at = punto exacto, on = día o superficie, in = periodo largo o dentro de algo.",
+ rules:[
+  {h:"1. Time: at / on / in",en:"at + clock time and night (at 9, at night). on + days and dates (on Monday, on 14 December). in + months, years, seasons, parts of the day (in March, in 2026, in the morning).",
+   es:"at: hora exacta y «at night». on: días y fechas. in: meses, años, estaciones, «in the morning / afternoon / evening».",
+   ex:[["The interview is on Monday at 10.","La entrevista es el lunes a las 10."],["I moved to Dublin in March.","Me mudé a Dublín en marzo."]],
+   mis:[["in Monday","on Monday"],["on the morning","in the morning"]]},
+  {h:"2. Place: at / on / in",en:"at + a point or place (at the office, at work, at home, at the door). in + inside or a city/country (in the room, in Dublin). on + a surface or floor (on the desk, on the second floor).",
+   es:"at: un punto o lugar (at work, at home). in: dentro o ciudad/país (in Dublin). on: superficie o planta (on the second floor).",
+   ex:[["I'm at the office.","Estoy en la oficina."],["The server room is on the second floor.","La sala de servidores está en la segunda planta."]],
+   mis:[["in the second floor","on the second floor"]]},
+  {h:"3. for / since / during / ago",en:"for + a period (for two hours). since + a starting point (since 2020). during + a noun (during the meeting). ago goes after a time (two years ago).",
+   es:"for = durante (duración). since = desde. during = durante + algo (la reunión). ago = hace, y va detrás: two years ago.",
+   ex:[["My phone rang during the meeting.","Sonó mi móvil durante la reunión."],["I finished college twenty years ago.","Terminé la universidad hace veinte años."]],
+   mis:[["ago two years","two years ago"]]},
+  {h:"4. Transport and arriving",en:"by bus, by car, by train, but on foot. arrive at a building or point (at the airport), arrive in a city or country (in Dublin). Never «arrive to».",
+   es:"by + transporte, pero on foot (a pie). arrive at (edificio) / arrive in (ciudad, país). «arrive to» es incorrecto.",
+   ex:[["I go to work by bus.","Voy al trabajo en bus."],["We arrived at the airport at 6.","Llegamos al aeropuerto a las 6."]],
+   mis:[["arrive to Dublin","arrive in Dublin"],["go in bus","go by bus"]]},
+  {h:"5. Fixed combinations",en:"Some words always go with the same preposition. Learn them together.",
+   es:"Algunas palabras siempre van con la misma preposición. Apréndelas juntas.",
+   html:VT([["interested in","Me interesa…"],["good at","Se me da bien…"],["responsible for","Responsable de…"],["depend on","Depender de…"],["married to","Casado con…"],["experience in / with","Experiencia en / con…"]],["Combination","Español"])}
+ ],
+ ex:[
+  {t:"c",s:"The meeting is ___ 9 o'clock.",a:["at"],o:["on","in"],why:"Clock time: at.",es:"La reunión es a las 9."},
+  {t:"c",s:"I start my new job ___ Monday.",a:["on"],o:["in","at"],why:"Days: on.",es:"Empiezo el nuevo trabajo el lunes."},
+  {t:"c",s:"I moved to Dublin ___ March.",a:["in"],o:["on","at"],why:"Months: in.",es:"Me mudé a Dublín en marzo."},
+  {t:"c",s:"The interview is ___ 14 December.",a:["on"],o:["in","at"],why:"Dates: on.",es:"La entrevista es el 14 de diciembre."},
+  {t:"c",s:"The company was founded ___ 1998.",a:["in"],o:["on","at"],why:"Years: in.",es:"La empresa se fundó en 1998."},
+  {t:"c",s:"I work better ___ the morning.",a:["in"],o:["on","at"],why:"Parts of the day: in the morning.",es:"Trabajo mejor por la mañana."},
+  {t:"c",s:"I don't like working ___ night.",a:["at"],o:["in","on"],why:"Fixed expression: at night.",es:"No me gusta trabajar de noche."},
+  {t:"c",s:"I'm ___ the office now.",a:["at"],o:["on","to"],why:"A place/point: at the office.",es:"Estoy en la oficina."},
+  {t:"c",s:"I live ___ Dublin.",a:["in"],o:["at","on"],why:"Cities: in.",es:"Vivo en Dublín."},
+  {t:"c",s:"The server room is ___ the second floor.",a:["on"],o:["in","at"],why:"Floors: on.",es:"La sala de servidores está en la segunda planta."},
+  {t:"c",s:"I go to work ___ bus.",a:["by"],o:["in","on"],why:"Transport: by bus.",es:"Voy al trabajo en bus."},
+  {t:"c",s:"I finished college twenty years ___.",a:["ago"],o:["before","since"],why:"ago goes after the time.",es:"Terminé la universidad hace veinte años."},
+  {t:"c",s:"My phone rang ___ the meeting.",a:["during"],o:["for","since"],why:"during + noun (the meeting).",es:"Mi móvil sonó durante la reunión."},
+  {t:"c",s:"I'm responsible ___ the backups.",a:["for"],o:["of","to"],why:"responsible for.",es:"Soy responsable de las copias de seguridad."},
+  {t:"c",s:"I'm interested ___ cloud technologies.",a:["in"],o:["on","for"],why:"interested in.",es:"Me interesan las tecnologías cloud."},
+  {t:"c",s:"It depends ___ the budget.",a:["on"],o:["of","from"],why:"depend on (not «of»).",es:"Depende del presupuesto."},
+  {t:"c",s:"We arrived ___ the airport at 6.",a:["at"],o:["to","in"],why:"arrive at + building or point.",es:"Llegamos al aeropuerto a las 6."},
+  {t:"c",s:"Which sentence is correct?",a:["I arrived in Dublin in March."],o:["I arrived to Dublin in March.","I arrived at Dublin on March."],why:"arrive in + city; in + month.",es:"Llegué a Dublín en marzo."}
+ ]},
+{id:"pairs",title:"Confusing words",es:"Palabras que se confunden",
+ intro:"Pairs of words that Spanish speakers often mix up.",
+ introEs:"Parejas de palabras que los hispanohablantes confunden a menudo, incluidos algunos «falsos amigos».",
+ rules:[
+  {h:"1. make or do?",en:"do = tasks, work, activities (do the backups, do a course, do my job). make = create or produce something (make a decision, make a mistake, make a call, make coffee).",
+   es:"Los dos son «hacer». do: tareas y trabajo. make: crear o producir algo. Se aprenden por combinaciones.",
+   ex:[["I need to make a decision.","Tengo que tomar una decisión."],["I did a course in AWS.","Hice un curso de AWS."]],
+   mis:[["do a mistake","make a mistake"],["make the backups","do the backups"]]},
+  {h:"2. say or tell?",en:"tell + a person (tell me, tell the manager). say + the words (say hello, say that…). You can't «say me».",
+   es:"tell lleva persona: tell me. say no lleva persona directa: say something, say that… «Say me» es incorrecto.",
+   ex:[["Can you tell me your name?","¿Me puedes decir tu nombre?"],["She said that the server was down.","Dijo que el servidor estaba caído."]],
+   mis:[["say me","tell me"],["tell that","say that"]]},
+  {h:"3. watch or wash?",en:"watch = look at something that moves (watch a film). wash = clean with water (wash the car). The ending sound is different: watch ends in «ch», wash ends in «sh».",
+   es:"watch = ver/mirar (termina en «ch», como «chico»): «uoch». wash = lavar (termina en «sh», como pedir silencio): «uosh».",
+   ex:[["I watched a video about RAID.","Vi un vídeo sobre RAID."],["I washed my hands.","Me lavé las manos."]]},
+  {h:"4. borrow or lend?",en:"borrow = take something for a short time. lend = give something for a short time.",
+   es:"borrow = pedir prestado (lo recibes). lend = prestar (lo das).",
+   ex:[["Can I borrow your charger?","¿Me prestas tu cargador? (lo pido yo)"],["Can you lend me your charger?","¿Me prestas tu cargador? (lo das tú)"]]},
+  {h:"5. remember or remind? hear or listen?",en:"remember = keep in your memory. remind = make someone remember. hear = sound arrives (no effort). listen (to) = pay attention.",
+   es:"remember = recordar tú. remind = recordarle a alguien. hear = oír. listen to = escuchar (con atención).",
+   ex:[["Please remind me to call the client.","Recuérdame llamar al cliente."],["I listen to podcasts every day.","Escucho pódcasts todos los días."]],
+   mis:[["remember me to call","remind me to call"],["listen podcasts","listen to podcasts"]]},
+  {h:"6. False friends",en:"Words that look like Spanish but mean something different.",es:"Palabras que parecen españolas pero significan otra cosa.",
+   html:VT([["attend (a meeting)","asistir (a una reunión)"],["assist","ayudar (no «asistir a»)"],["degree","carrera universitaria, título"],["career","trayectoria profesional"],["actually","en realidad (no «actualmente» = currently)"],["sensible","sensato (sensible = sensitive)"]],["English","Español"])}
+ ],
+ ex:[
+  {t:"f",s:"I need to ___ a decision today.",a:["make"],o:["do","take"],why:"make a decision.",es:"Hoy tengo que tomar una decisión."},
+  {t:"f",s:"Can you ___ the backups tonight?",a:["do"],o:["make","take"],why:"Tasks: do the backups.",es:"¿Puedes hacer las copias esta noche?"},
+  {t:"f",s:"I ___ a mistake in the script.",a:["made"],o:["did","done"],why:"make a mistake → made.",es:"Cometí un error en el script."},
+  {t:"f",s:"I ___ a course in AWS last year.",a:["did"],o:["made","make"],why:"do a course → did.",es:"Hice un curso de AWS el año pasado."},
+  {t:"f",s:"Can you ___ me your name?",a:["tell"],o:["say","speak"],why:"tell + person.",es:"¿Me puedes decir tu nombre?"},
+  {t:"f",s:"She ___ that the server was down.",a:["said"],o:["told","say"],why:"say + that (no person).",es:"Dijo que el servidor estaba caído."},
+  {t:"f",s:"He ___ me about the new project.",a:["told"],o:["said","say"],why:"tell + person → told me.",es:"Me habló del nuevo proyecto."},
+  {t:"f",s:"I ___ a film last night.",a:["watched"],o:["washed","saw"],why:"watch a film (with «ch»).",es:"Anoche vi una película."},
+  {t:"f",s:"I ___ the car on Sunday.",a:["washed"],o:["watched","cleaned up"],why:"wash = clean with water (with «sh»).",es:"Lavé el coche el domingo."},
+  {t:"f",s:"Can I ___ your charger?",a:["borrow"],o:["lend","leave"],why:"I take it: borrow.",es:"¿Me dejas tu cargador? (lo pides tú)"},
+  {t:"f",s:"Can you ___ me your charger?",a:["lend"],o:["borrow","leave"],why:"You give it: lend.",es:"¿Me prestas tu cargador?"},
+  {t:"f",s:"Please ___ me to call the client.",a:["remind"],o:["remember","record"],why:"Make someone remember: remind.",es:"Recuérdame llamar al cliente."},
+  {t:"f",s:"I can't ___ his name.",a:["remember"],o:["remind","record"],why:"Keep in your memory: remember.",es:"No recuerdo su nombre."},
+  {t:"f",s:"I ___ the meeting yesterday.",a:["attended"],o:["assisted","assisted to"],why:"attend = asistir. assist = ayudar.",es:"Asistí a la reunión ayer."},
+  {t:"f",s:"I have a ___ in computer science.",a:["degree"],o:["career","carrer"],why:"degree = título universitario.",es:"Tengo la carrera de informática."},
+  {t:"f",s:"Sorry, I didn't ___ you. Can you repeat that?",a:["hear"],o:["listen","listen to"],why:"The sound didn't arrive: hear.",es:"Perdona, no te oí. ¿Puedes repetirlo?"},
+  {t:"f",s:"I listen ___ podcasts every day.",a:["to"],o:["at","for"],why:"listen to + something.",es:"Escucho pódcasts todos los días."}
  ]}
 ];
+function VT(rows,head){head=head||["Word","Meaning","Say it"];return '<table class="vt"><tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')+'</tr>').join('')+'</table>'}
 const ART=["a","an","the",NA];
 T.forEach(t=>t.ex.forEach(x=>{if(!x.o)x.o=ART.filter(v=>v!==x.a[0])}));
 
@@ -412,6 +570,7 @@ function result(id,ok,x){
 }
 function render(){
  const m=$('main');
+ const at=$('tabs').querySelector('[aria-selected=true]');if(at){const n=$('tabs');n.scrollLeft=at.offsetLeft-n.clientWidth/2+at.offsetWidth/2}
  if(view==='quiz'){m.innerHTML='<h2>Mixed quiz</h2><p class="lead">10 random questions from all topics.</p><div class="qbox" id="qbox"></div>';newQuiz();return}
  const t=T.find(t=>t.id===view);
  m.innerHTML=`<h2>${esc(t.title)}</h2><p class="lead">${esc(t.intro)}</p><p class="es esx">${esc(t.introEs)}</p>
