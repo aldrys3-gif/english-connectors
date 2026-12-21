@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English grammar practice</title>
+<meta name="claude:search" content="Practice app for English grammar topics: Past Simple, articles (a, an, the) and verb patterns (to + verb, verb + -ing). Each topic has rules with examples, common mistakes, and practice exercises (fill in the blank and multiple choice). Optional Spanish help, a mixed quiz and saved progress.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1330);--ink:light-dark(#121633,#eef1ff);--mute:light-dark(#555b7a,#a9b0d6);--blue:light-dark(#2340d9,#5f78ff);--sky:light-dark(#e9eeff,#1a2150);--line:light-dark(#d5dcf5,#2a336b);--sun:#ffd23f;--ok:light-dark(#1d7a46,#5fd393);--bad:light-dark(#c42b2b,#ff7b7b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--blue);color:#fff}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.back{display:inline-block;color:#fff;opacity:.85;padding-top:14px;font-size:14px}
+.hero{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;padding:14px 0 20px}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0}
+.hero p{margin:8px 0 0;opacity:.9}
+.prog{flex:0 1 300px}
+.prog b{font-size:40px;line-height:1}
+.bar{height:12px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .3s}
+nav{display:flex;gap:8px;padding-bottom:16px;flex-wrap:wrap}
+nav button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:9px 18px;min-height:44px;font-weight:600}
+nav button[aria-selected=true]{background:var(--sun);color:#121633;border-color:var(--sun)}
+nav small{font-weight:400;opacity:.8;margin-left:4px}
+main{padding:22px 0 110px}
+h2{font-size:26px;margin:8px 0 4px;color:var(--blue)}
+h3.sec{font-size:20px;margin:30px 0 10px}
+.lead{margin:0 0 14px}
+.rule{border:2px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px}
+.rule h4{margin:0 0 6px;font-size:18px}
+.rule p{margin:0 0 8px}
+.esx{font-size:14px;color:var(--mute)}
+.ex{background:var(--sky);border-radius:10px;padding:8px 12px;margin:6px 0}
+.ex em{display:block;font-style:normal;font-size:14px;color:var(--mute)}
+.mis{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:15px}
+.mis .x{color:var(--bad);text-decoration:line-through}
+.mis .v{color:var(--ok);font-weight:600}
+table.vt{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.vt td,table.vt th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left}
+.cols{columns:2 220px;column-gap:24px}
+.q{border:2px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px}
+.q.done{border-color:var(--ok)}
+.q p{margin:0 0 4px;font-size:17px}
+.q small{display:block;color:var(--mute);font-size:13px}
+.row{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.row input{flex:1 1 180px;font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.row input.ok{border-color:var(--ok)}.row input.bad{border-color:var(--bad)}
+.btn{border:0;border-radius:8px;padding:8px 14px;min-height:44px;background:var(--ink);color:var(--bg);font-weight:600}
+.ghost{background:transparent;color:var(--blue);padding:8px 6px;border:0;font-weight:600;min-height:44px}
+.fb{font-size:14px;min-height:1.4em;margin-top:4px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.why{font-size:14px;background:var(--sky);border-radius:8px;padding:6px 10px;margin-top:6px}
+.blank{display:inline-block;min-width:60px;border-bottom:2px solid var(--blue)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:8px}
+.opts button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px;min-height:48px;font-weight:600}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.opts button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.qbox{border:2px solid var(--line);border-radius:16px;padding:22px;max-width:720px}
+.qmeta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+.qs{font-size:clamp(20px,3.5vw,26px);line-height:1.3;margin:14px 0 4px}
+.big{font-size:48px;font-weight:700;color:var(--blue);margin:0}
+.sw{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;min-height:52px;padding:8px 18px 8px 10px;border-radius:999px;background:var(--blue);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.3);user-select:none}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw span{width:52px;height:30px;border-radius:15px;background:rgba(255,255,255,.3);position:relative;transition:background .2s;flex:none}
+.sw span::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked+span{background:var(--sun)}
+.sw input:checked+span::after{transform:translateX(22px)}
+.sw input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+body:not(.es-on) .es{display:none!important}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="back" href="../">← 50 connectors app</a>
+  <div class="hero">
+   <div style="flex:1 1 320px"><h1>English grammar practice</h1><p>Read the rules, then practise.</p></div>
+   <div class="prog"><b id="pn">0</b> / <span id="pt">0</span> exercises done<div class="bar"><i id="pb"></i></div></div>
+  </div>
+  <nav role="tablist" id="tabs"></nav>
+ </div>
+</header>
+<main class="wrap" id="main"></main>
+<label class="sw" title="Show or hide Spanish help"><input type="checkbox" id="es-toggle"><span></span>Spanish help</label>
+<script>
+{
+const NA="—";
+// Each topic: id, title, es (Spanish title), intro, introEs, rules, ex (exercises)
+// Rule: h, en, es, ex: [[english, spanish]], mis: [[wrong, right]], html (optional extra)
+// Exercise: t ("f" = fill in, "c" = choose), s (sentence, ___ = blank), a (accepted answers, first is main),
+//           o (wrong options for choice/quiz), why (English), es (Spanish)
+const T=[
+{id:"past",title:"Past Simple",es:"Pasado simple",
+ intro:"Use the Past Simple for finished actions at a specific time in the past: yesterday, last week, in 2020, two days ago.",
+ introEs:"Se usa para acciones terminadas en un momento concreto del pasado. Es lo que más usarás en entrevistas para contar tu experiencia.",
+ rules:[
+  {h:"1. Regular verbs: add -ed",en:"Add -ed to the verb. The form is the same for I, you, he, she, we, they.",
+   es:"Añade -ed al verbo. Es igual para todas las personas. Tu error más común es olvidarlo: si fue ayer, lleva -ed.",
+   ex:[["I tested the backup yesterday.","Probé la copia de seguridad ayer."],["We replaced the faulty disk last week.","Cambiamos el disco averiado la semana pasada."]],
+   mis:[["I test it yesterday","I tested it yesterday"],["I replace the cable","I replaced the cable"]]},
+  {h:"2. Spelling rules",en:"Verb ends in -e: add -d (live → lived). Consonant + y: -ied (study → studied). Vowel + y: -yed (play → played). Short verb ending consonant-vowel-consonant: double the last letter (stop → stopped, plan → planned).",
+   es:"Termina en -e: solo -d. Consonante + y: cambia a -ied. Vocal + y: -yed. Verbo corto consonante-vocal-consonante: dobla la última letra.",
+   ex:[["She moved to Spain in 2019.","Se mudó a España en 2019."],["I studied English last night.","Estudié inglés anoche."],["The service stopped at 3 am.","El servicio se detuvo a las 3 de la mañana."]]},
+  {h:"3. How to pronounce -ed",en:"Three sounds. /t/ after p, k, s, f, sh, ch (worked, fixed, replaced). /ɪd/ after t or d (tested, needed, started). /d/ after other sounds (called, played, cleaned). Only /ɪd/ adds a syllable.",
+   es:"Tres sonidos. /t/ después de p, k, s, f, sh, ch: worked «uérkt», replaced «ripléist». /id/ después de t o d: tested «téstid», needed «nídid». /d/ en el resto: called «cold», played «pléid». Solo /id/ añade una sílaba: no digas «replac-ed».",
+   ex:[["worked /t/ · fixed /t/ · replaced /t/","«uérkt» · «fikst» · «ripléist»"],["tested /ɪd/ · needed /ɪd/ · started /ɪd/","«téstid» · «nídid» · «stártid»"],["called /d/ · played /d/ · cleaned /d/","«cold» · «pléid» · «clínd»"]]},
+  {h:"4. Common irregular verbs",en:"Irregular verbs don't use -ed. You must learn them. These are the most useful ones.",
+   es:"Los irregulares no llevan -ed. Hay que aprenderlos de memoria. Estos son los más útiles.",
+   html:'<div class="cols"><table class="vt"><tr><th>Verb</th><th>Past</th></tr>'+[["be","was / were"],["have","had"],["do","did"],["go","went"],["get","got"],["make","made"],["take","took"],["find","found"],["see","saw"],["come","came"],["say","said"],["tell","told"],["think","thought"],["buy","bought"],["build","built"],["write","wrote"],["know","knew"],["give","gave"],["leave","left"],["lead","led"],["put","put"],["set","set"],["run","ran"],["send","sent"]].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')+'</table></div>',
+   ex:[["I found the error in the logs.","Encontré el error en los logs."],["I went to Leixlip for the interview.","Fui a Leixlip para la entrevista."]]},
+  {h:"5. Negatives and questions: did + base verb",en:"Use didn't / did + the base verb (no -ed, no irregular form). The past is already in «did».",
+   es:"Con didn't y did el verbo va en su forma base, sin -ed. El pasado ya está en «did».",
+   ex:[["I didn't test it.","No lo probé."],["Did you send the email?","¿Enviaste el correo?"]],
+   mis:[["I didn't tested it","I didn't test it"],["Did you sent it?","Did you send it?"]]}
+ ],
+ ex:[
+  {t:"f",s:"Yesterday I ___ the server. (restart)",a:["restarted"],o:["restart","restarting"],why:"Yesterday = finished past. Regular verb: restart → restarted.",es:"Ayer reinicié el servidor."},
+  {t:"f",s:"We ___ the new switch last week. (install)",a:["installed"],o:["install","installing"],why:"Last week = past. install → installed.",es:"Instalamos el switch nuevo la semana pasada."},
+  {t:"f",s:"I ___ the problem in the logs. (find)",a:["found"],o:["finded","find"],why:"Irregular: find → found.",es:"Encontré el problema en los logs."},
+  {t:"f",s:"The engineer ___ the faulty disk. (replace)",a:["replaced"],o:["replace","replacing"],why:"replace ends in -e: just add -d. Say «ripléist», one syllable at the end.",es:"El técnico cambió el disco averiado."},
+  {t:"f",s:"She ___ to Spain in 2019. (move)",a:["moved"],o:["move","moving"],why:"Ends in -e: add -d → moved.",es:"Se mudó a España en 2019."},
+  {t:"f",s:"I ___ English every day last month. (study)",a:["studied"],o:["studyed","study"],why:"Consonant + y → -ied: studied.",es:"Estudié inglés todos los días el mes pasado."},
+  {t:"f",s:"They ___ the migration two weeks ago. (plan)",a:["planned"],o:["planed","plan"],why:"Short verb, consonant-vowel-consonant: double the n → planned.",es:"Planificaron la migración hace dos semanas."},
+  {t:"f",s:"I ___ a new laptop on Friday. (buy)",a:["bought"],o:["buyed","buy"],why:"Irregular: buy → bought.",es:"Me compré un portátil nuevo el viernes."},
+  {t:"f",s:"He ___ me about the job. (tell)",a:["told"],o:["telled","tell"],why:"Irregular: tell → told.",es:"Me habló del trabajo."},
+  {t:"f",s:"I ___ to Dublin in March. (go)",a:["went"],o:["goed","go"],why:"Irregular: go → went.",es:"Fui a Dublín en marzo."},
+  {t:"f",s:"I ___ every cable before the move. (label)",a:["labelled","labeled"],o:["label","labelling"],why:"label → labelled (UK) or labeled (US). Both are correct.",es:"Etiqueté todos los cables antes de la mudanza."},
+  {t:"f",s:"I didn't ___ the backup. (check)",a:["check"],o:["checked","checking"],why:"After didn't, use the base verb: didn't check.",es:"No revisé la copia de seguridad."},
+  {t:"f",s:"Did you ___ the email? (send)",a:["send"],o:["sent","sended"],why:"After did, use the base verb: Did you send…?",es:"¿Enviaste el correo?"},
+  {t:"f",s:"___ you call the client yesterday?",a:["did"],o:["do","were"],why:"Past question: Did + subject + base verb.",es:"¿Llamaste al cliente ayer?"},
+  {t:"c",s:"Which sentence is correct?",a:["I didn't test the backup."],o:["I didn't tested the backup.","I not tested the backup."],why:"didn't + base verb. Never didn't + -ed.",es:"No probé la copia de seguridad."},
+  {t:"c",s:"How do you pronounce the -ed in «worked»?",a:["/t/"],o:["/d/","/ɪd/"],why:"After k the -ed sounds /t/: «werkt».",es:"Después de k suena /t/: «uérkt»."},
+  {t:"c",s:"How do you pronounce the -ed in «tested»?",a:["/ɪd/"],o:["/t/","/d/"],why:"After t or d, -ed is an extra syllable: «test-id».",es:"Después de t o d se añade una sílaba: «téstid»."},
+  {t:"c",s:"How do you pronounce the -ed in «called»?",a:["/d/"],o:["/t/","/ɪd/"],why:"After l the -ed sounds /d/: «cold».",es:"Después de l suena /d/: «cold»."},
+  {t:"c",s:"How do you pronounce the -ed in «replaced»?",a:["/t/"],o:["/d/","/ɪd/"],why:"After an s sound the -ed sounds /t/: «ri-pleist», not «ri-plei-sed».",es:"Después del sonido s suena /t/: «ripléist», no «ripléised»."}
+ ]},
+{id:"art",title:"Articles: a / an / the",es:"Artículos",
+ intro:"English uses articles more than Spanish in some places (jobs, descriptions) and less in others (general ideas, cities).",
+ introEs:"El inglés usa artículos de forma distinta al español: los pone en profesiones y descripciones, y los quita al hablar en general.",
+ rules:[
+  {h:"1. a / an: one thing, not specific",en:"Use a/an with singular countable nouns when it's one of many, or the first time you mention it.",
+   es:"a/an = «un/una». Para una cosa cualquiera o la primera vez que la mencionas.",
+   ex:[["I found an error in the logs.","Encontré un error en los logs."],["I have a meeting at 10.","Tengo una reunión a las 10."]]},
+  {h:"2. a or an? It depends on the SOUND",en:"Use an before a vowel sound, a before a consonant sound. The sound matters, not the letter.",
+   es:"Depende del sonido, no de la letra. «hour» empieza con sonido vocal (la h no suena): an hour. «university» empieza con sonido «yu»: a university. «SSD» se dice «es-es-dí»: an SSD.",
+   ex:[["an hour · an IT job · an SSD · an email","an + sonido vocal"],["a university · a USB cable · a server · a European company","a + sonido consonante («yu», «s»…)"]]},
+  {h:"3. Jobs and descriptions need a/an",en:"Use a/an with jobs, and with adjective + noun descriptions.",
+   es:"En español decimos «soy administrador», sin artículo. En inglés es obligatorio: I'm a systems administrator. Para describir algo también: It's a great place.",
+   ex:[["I'm a systems administrator.","Soy administrador de sistemas."],["Dublin is a great place to live.","Dublín es un gran sitio para vivir."]],
+   mis:[["I'm systems administrator","I'm a systems administrator"],["It's the great place","It's a great place"]]},
+  {h:"4. the: specific, both people know which one",en:"Use the when the listener knows which one: you mentioned it before, there is only one, or it's a superlative (the best, the biggest).",
+   es:"the = la cosa concreta que los dos conocéis: ya la mencionaste, solo hay una, o es un superlativo.",
+   ex:[["I bought a laptop. The laptop is very fast.","Compré un portátil. El portátil es muy rápido."],["The best part of my job is solving problems.","Lo mejor de mi trabajo es resolver problemas."]]},
+  {h:"5. No article: general ideas, most places, fixed phrases",en:"No article for plural or uncountable nouns in general, most cities and countries, and phrases like go to work, at home, by bus.",
+   es:"Sin artículo cuando hablas en general (en español sí lo ponemos: «me gusta la música»), con ciudades y casi todos los países, y en frases fijas. Excepciones: the UK, the USA.",
+   ex:[["I love music.","Me encanta la música."],["Servers need cooling.","Los servidores necesitan refrigeración."],["I live in Dublin. I go to work by bus.","Vivo en Dublín. Voy al trabajo en bus."]],
+   mis:[["The life is hard","Life is hard"],["I go to the work","I go to work"]]}
+ ],
+ ex:[
+  {t:"c",s:"I'm ___ systems administrator.",a:["a"],why:"Jobs need a/an.",es:"Soy administrador de sistemas."},
+  {t:"c",s:"I'm looking for ___ IT job.",a:["an"],why:"IT is said «ai-ti»: vowel sound → an.",es:"Busco un trabajo de IT."},
+  {t:"c",s:"I need ___ hour to fix it.",a:["an"],why:"The h in hour is silent: vowel sound → an.",es:"Necesito una hora para arreglarlo."},
+  {t:"c",s:"She studied at ___ university in Madrid.",a:["a"],why:"university starts with a «yu» sound (consonant) → a.",es:"Estudió en una universidad de Madrid."},
+  {t:"c",s:"We need ___ SSD for this server.",a:["an"],why:"SSD is said «es-es-dee»: vowel sound → an.",es:"Necesitamos un SSD para este servidor."},
+  {t:"c",s:"It's ___ USB cable.",a:["a"],why:"USB is said «yu-es-bee»: «yu» sound → a.",es:"Es un cable USB."},
+  {t:"c",s:"Dublin is ___ great place to live.",a:["a"],why:"Description with adjective + noun: a great place.",es:"Dublín es un gran sitio para vivir."},
+  {t:"c",s:"I found an error. ___ error was in the config file.",a:["the"],why:"Second time you mention it: the.",es:"Encontré un error. El error estaba en el archivo de configuración."},
+  {t:"c",s:"___ best part of my job is solving problems.",a:["the"],why:"Superlative (best) → the.",es:"Lo mejor de mi trabajo es resolver problemas."},
+  {t:"c",s:"Can you close ___ door, please?",a:["the"],why:"Both people know which door: the.",es:"¿Puedes cerrar la puerta, por favor?"},
+  {t:"c",s:"I live in ___ Dublin.",a:[NA],why:"No article with cities.",es:"Vivo en Dublín."},
+  {t:"c",s:"I love ___ music.",a:[NA],why:"Music in general: no article.",es:"Me encanta la música."},
+  {t:"c",s:"___ servers need cooling.",a:[NA],why:"Servers in general (all servers): no article.",es:"Los servidores necesitan refrigeración."},
+  {t:"c",s:"___ servers in this rack are very old.",a:["the"],why:"Specific servers (in this rack): the.",es:"Los servidores de este rack son muy viejos."},
+  {t:"c",s:"I go to ___ work by bus.",a:[NA],why:"Fixed phrase: go to work.",es:"Voy al trabajo en bus."},
+  {t:"c",s:"My brother lives in ___ United States.",a:["the"],why:"Exception: the United States, the UK.",es:"Mi hermano vive en Estados Unidos."},
+  {t:"c",s:"I have ___ interview tomorrow.",a:["an"],why:"interview starts with a vowel sound → an.",es:"Tengo una entrevista mañana."},
+  {t:"c",s:"___ life in Ireland is expensive.",a:[NA],why:"Life in general: no article.",es:"La vida en Irlanda es cara."}
+ ]},
+{id:"verbs",title:"Verb patterns: to / -ing",es:"Verbo + to / -ing",
+ intro:"When two verbs go together, the second one takes a specific form: to + verb, verb-ing, or the base verb. It depends on the first verb.",
+ introEs:"Cuando van dos verbos juntos, el segundo cambia de forma según el primero. En español usamos el infinitivo («quiero trabajar»); en inglés hay tres opciones.",
+ rules:[
+  {h:"1. Never «I am + verb»",en:"In the present, the verb goes alone: I feel, I agree, I work. Use I am + adjective (I am tired) or I am + verb-ing (I am working now).",
+   es:"«I am feel» es un error muy común. Con verbos: I feel, I agree, I think. I am solo va con adjetivos (I am tired) o con -ing (I am working).",
+   ex:[["I feel confident about the interview.","Me siento seguro con la entrevista."],["I agree with you.","Estoy de acuerdo contigo."]],
+   mis:[["I am feel good","I feel good"],["I am agree","I agree"]]},
+  {h:"2. Verb + to + verb",en:"After want, need, decide, plan, hope, learn, try, forget, would like, manage, agree.",
+   es:"Después de estos verbos, el segundo va con to: want to, need to, decide to, plan to, would like to.",
+   ex:[["I want to find a job in IT.","Quiero encontrar un trabajo de IT."],["I'd like to ask a question.","Me gustaría hacer una pregunta."]],
+   mis:[["I want find a job","I want to find a job"]]},
+  {h:"3. Verb + -ing",en:"After enjoy, finish, avoid, mind, suggest, keep, consider, practise.",
+   es:"Después de estos verbos, el segundo va en -ing. Útil en entrevistas: Would you mind repeating that? (¿Le importaría repetirlo?)",
+   ex:[["I enjoy working with Linux.","Disfruto trabajando con Linux."],["Would you mind repeating that?","¿Le importaría repetirlo?"]],
+   mis:[["I enjoy to work","I enjoy working"]]},
+  {h:"4. Both are correct: like, love, hate, prefer, start",en:"These verbs accept to + verb or -ing with the same meaning. But you always need one of them: never two base verbs together.",
+   es:"Con estos verbos valen las dos formas. Lo que NO vale es poner dos verbos sin nada: «I prefer approach» es incorrecto.",
+   ex:[["I prefer to work in a team. / I prefer working in a team.","Prefiero trabajar en equipo."],["I started to study English. / I started studying English.","Empecé a estudiar inglés."]],
+   mis:[["I prefer approach it this way","I prefer to approach it this way"]]},
+  {h:"5. After a preposition: always -ing",en:"After in, at, for, about, before, after, without… the verb takes -ing. Careful: in «look forward to», to is a preposition, so: look forward to hearing.",
+   es:"Después de una preposición, el verbo va en -ing. Ojo con «look forward to hearing from you»: ahí to es preposición y lleva -ing.",
+   ex:[["I'm interested in learning DevOps.","Me interesa aprender DevOps."],["I look forward to hearing from you.","Quedo a la espera de sus noticias."]],
+   mis:[["I'm good at solve problems","I'm good at solving problems"],["I look forward to hear from you","I look forward to hearing from you"]]},
+  {h:"6. After can, should, must, will: base verb",en:"Modal verbs are followed by the base verb, without to.",
+   es:"Después de can, should, must, will, could, would: el verbo solo, sin to.",
+   ex:[["I can use Ansible.","Sé usar Ansible."],["You should check the logs.","Deberías revisar los logs."]],
+   mis:[["I can to use it","I can use it"]]}
+ ],
+ ex:[
+  {t:"c",s:"Which sentence is correct?",a:["I feel confident."],o:["I am feel confident.","I feeling confident."],why:"Present simple: I feel. No «am».",es:"Me siento seguro."},
+  {t:"c",s:"Which sentence is correct?",a:["I agree with you."],o:["I am agree with you.","I agreeing with you."],why:"agree is a verb: I agree. No «am».",es:"Estoy de acuerdo contigo."},
+  {t:"f",s:"I want ___ a job in IT. (find)",a:["to find"],o:["finding","find"],why:"want + to + verb.",es:"Quiero encontrar un trabajo de IT."},
+  {t:"f",s:"I need ___ the firewall. (update)",a:["to update"],o:["updating","update"],why:"need + to + verb.",es:"Tengo que actualizar el firewall."},
+  {t:"f",s:"He decided ___ to Ireland. (move)",a:["to move"],o:["moving","move"],why:"decide + to + verb.",es:"Decidió mudarse a Irlanda."},
+  {t:"f",s:"I forgot ___ the door. (lock)",a:["to lock"],o:["lock","locked"],why:"forget + to + verb (you didn't do it).",es:"Se me olvidó cerrar la puerta con llave."},
+  {t:"f",s:"I'd like ___ a question about the role. (ask)",a:["to ask"],o:["asking","ask"],why:"would like + to + verb.",es:"Me gustaría hacer una pregunta sobre el puesto."},
+  {t:"f",s:"I enjoy ___ with Linux. (work)",a:["working"],o:["to work","work"],why:"enjoy + -ing.",es:"Disfruto trabajando con Linux."},
+  {t:"f",s:"She finished ___ the report. (write)",a:["writing"],o:["to write","write"],why:"finish + -ing.",es:"Terminó de escribir el informe."},
+  {t:"f",s:"Avoid ___ the server during working hours. (restart)",a:["restarting"],o:["to restart","restart"],why:"avoid + -ing.",es:"Evita reiniciar el servidor en horario laboral."},
+  {t:"f",s:"Would you mind ___ that, please? (repeat)",a:["repeating"],o:["to repeat","repeat"],why:"mind + -ing. Very useful in interviews.",es:"¿Le importaría repetirlo, por favor?"},
+  {t:"f",s:"I prefer ___ in a team. (work)",a:["to work","working"],o:["work","worked"],why:"prefer + to + verb or prefer + -ing. Both are correct.",es:"Prefiero trabajar en equipo."},
+  {t:"f",s:"I started ___ English last year. (study)",a:["studying","to study"],o:["study","studied"],why:"start + -ing or start + to + verb. Both are correct.",es:"Empecé a estudiar inglés el año pasado."},
+  {t:"f",s:"I'm interested in ___ DevOps. (learn)",a:["learning"],o:["to learn","learn"],why:"After a preposition (in): -ing.",es:"Me interesa aprender DevOps."},
+  {t:"f",s:"I'm good at ___ problems. (solve)",a:["solving"],o:["to solve","solve"],why:"After a preposition (at): -ing.",es:"Se me da bien resolver problemas."},
+  {t:"f",s:"Thank you for ___ me. (help)",a:["helping"],o:["to help","help"],why:"After a preposition (for): -ing.",es:"Gracias por ayudarme."},
+  {t:"f",s:"I look forward to ___ from you. (hear)",a:["hearing"],o:["hear","to hear"],why:"In «look forward to», to is a preposition: -ing.",es:"Quedo a la espera de sus noticias."},
+  {t:"f",s:"I can ___ Ansible. (use)",a:["use"],o:["to use","using"],why:"can + base verb, without to.",es:"Sé usar Ansible."},
+  {t:"f",s:"You should ___ the logs first. (check)",a:["check"],o:["to check","checking"],why:"should + base verb.",es:"Deberías revisar los logs primero."}
+ ]}
+];
+const ART=["a","an","the",NA];
+T.forEach(t=>t.ex.forEach(x=>{if(!x.o)x.o=ART.filter(v=>v!==x.a[0])}));
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().replace(/[’`´]/g,"'").replace(/[.,!?¡¿]/g,'').replace(/\s+/g,' ').trim();
+const label=o=>o===NA?"— (no article)":o;
+const blank=s=>esc(s).replace(/___/g,'<span class="blank"></span>');
+const shuf=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
+let S={};try{S=JSON.parse(localStorage.getItem('grammar-v1')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('grammar-v1',JSON.stringify(S))}catch(e){}};
+const TOTAL=T.reduce((n,t)=>n+t.ex.length,0);
+const doneIn=t=>t.ex.filter((_,k)=>S[t.id+'-'+k]).length;
+function prog(){const n=T.reduce((a,t)=>a+doneIn(t),0);$('pn').textContent=n;$('pt').textContent=TOTAL;$('pb').style.width=(n/TOTAL*100)+'%';drawTabs()}
+
+// Spanish help
+const tg=$('es-toggle');
+let esOn=false;try{esOn=localStorage.getItem('grammar-es')==='1'}catch(e){}
+const setEs=v=>{esOn=v;tg.checked=v;document.body.classList.toggle('es-on',v);try{localStorage.setItem('grammar-es',v?'1':'0')}catch(e){}};
+setEs(esOn);tg.addEventListener('change',()=>setEs(tg.checked));
+
+let view=T[0].id;
+try{const h=location.hash.slice(1);if(h==='quiz'||T.some(t=>t.id===h))view=h}catch(e){}
+function drawTabs(){
+ $('tabs').innerHTML=T.map(t=>`<button role="tab" data-v="${t.id}" aria-selected="${view===t.id}">${esc(t.title)}<small>${doneIn(t)}/${t.ex.length}</small></button>`).join('')+`<button role="tab" data-v="quiz" aria-selected="${view==='quiz'}">Mixed quiz</button>`;
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;try{history.replaceState(null,'','#'+view)}catch(e){}drawTabs();render();window.scrollTo(0,0)});
+
+function ruleHTML(r){
+ return `<div class="rule"><h4>${esc(r.h)}</h4><p>${esc(r.en)}</p><p class="es esx">${esc(r.es)}</p>${r.html||''}
+ ${(r.ex||[]).map(e=>`<div class="ex">${esc(e[0])}<em class="es">${esc(e[1])}</em></div>`).join('')}
+ ${(r.mis||[]).map(m=>`<div class="mis"><span class="x">✗ ${esc(m[0])}</span><span class="v">✓ ${esc(m[1])}</span></div>`).join('')}</div>`}
+function exHTML(t,x,k){
+ const id=t.id+'-'+k,d=S[id];
+ const body=x.t==='f'
+  ?`<form class="row" data-id="${id}"><input id="a-${id}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer ${k+1}" class="${d?'ok':''}"><button class="btn">Check</button><button type="button" class="ghost" data-show="${id}">Show answer</button></form>`
+  :`<div class="opts" data-id="${id}">${shuf([x.a[0],...x.o]).map(o=>`<button data-o="${esc(o)}">${esc(label(o))}</button>`).join('')}</div>`;
+ return `<div class="q${d?' done':''}" id="q-${id}"><p>${k+1}. ${blank(x.s)}</p><small class="es">${esc(x.es)}</small>${body}<div class="fb" id="f-${id}"></div><div id="w-${id}"></div></div>`}
+const find=id=>{const i=id.lastIndexOf('-');const t=T.find(t=>t.id===id.slice(0,i));return [t,t.ex[+id.slice(i+1)]]};
+function result(id,ok,x){
+ const fb=$('f-'+id);fb.className='fb '+(ok?'ok':'bad');
+ fb.textContent=ok?'Correct!':'Not quite. Try again.';
+ if(ok){$('w-'+id).innerHTML=`<div class="why">${esc(x.why)}</div>`;S[id]=1;save();$('q-'+id).classList.add('done');prog()}
+}
+function render(){
+ const m=$('main');
+ if(view==='quiz'){m.innerHTML='<h2>Mixed quiz</h2><p class="lead">10 random questions from all topics.</p><div class="qbox" id="qbox"></div>';newQuiz();return}
+ const t=T.find(t=>t.id===view);
+ m.innerHTML=`<h2>${esc(t.title)}</h2><p class="lead">${esc(t.intro)}</p><p class="es esx">${esc(t.introEs)}</p>
+ <h3 class="sec">Rules and examples</h3>${t.rules.map(ruleHTML).join('')}
+ <h3 class="sec">Practice</h3>${t.ex.map((x,k)=>exHTML(t,x,k)).join('')}
+ <button class="btn ghost" id="reset">Reset this topic</button>`;
+ $('reset').onclick=()=>{t.ex.forEach((_,k)=>delete S[t.id+'-'+k]);save();prog();render()};
+}
+$('main').addEventListener('submit',e=>{
+ e.preventDefault();const id=e.target.dataset.id,[,x]=find(id),inp=$('a-'+id);
+ const ok=x.a.some(a=>norm(a)===norm(inp.value));inp.className=ok?'ok':'bad';result(id,ok,x);
+});
+$('main').addEventListener('click',e=>{
+ const s=e.target.closest('[data-show]');
+ if(s){const id=s.dataset.show,[,x]=find(id);const fb=$('f-'+id);fb.className='fb';fb.textContent='Answer: '+x.a.join(' / ');$('w-'+id).innerHTML=`<div class="why">${esc(x.why)}</div>`;return}
+ const o=e.target.closest('.q .opts button');
+ if(o){const box=o.parentElement,id=box.dataset.id,[,x]=find(id);const ok=o.dataset.o===x.a[0];
+  o.classList.add(ok?'ok':'bad');if(ok)box.querySelectorAll('button').forEach(b=>b.disabled=true);result(id,ok,x)}
+});
+
+// Quiz
+let Q=null;
+function newQuiz(){const pool=[];T.forEach(t=>t.ex.forEach(x=>pool.push({t,x})));Q={list:shuf(pool).slice(0,10),n:0,score:0};drawQ()}
+function drawQ(){
+ const b=$('qbox');
+ if(Q.n>=Q.list.length){b.innerHTML=`<p class="big">${Q.score}/10</p><p>${Q.score>=8?'Great job!':Q.score>=5?'Good progress. Review the topics you missed.':'Review the rules and try again.'}</p><button class="btn" id="again">Play again</button>`;$('again').onclick=newQuiz;return}
+ const {t,x}=Q.list[Q.n];let answered=false;
+ b.innerHTML=`<div class="qmeta"><span>Question ${Q.n+1} of 10 · ${esc(t.title)}</span><span>Score: ${Q.score}</span></div>
+ <p class="qs">${blank(x.s)}</p><small class="es" style="color:var(--mute)">${esc(x.es)}</small>
+ <div class="opts">${shuf([x.a[0],...x.o]).map(o=>`<button data-o="${esc(o)}">${esc(label(o))}</button>`).join('')}</div>
+ <p class="fb" id="qfb"></p><div id="qwhy"></div><button class="btn" id="qnext" hidden>Next</button>`;
+ b.querySelector('.opts').onclick=e=>{const o=e.target.closest('button');if(!o||answered)return;answered=true;
+  const ok=o.dataset.o===x.a[0];if(ok)Q.score++;
+  b.querySelectorAll('.opts button').forEach(y=>{if(y.dataset.o===x.a[0])y.classList.add('ok');else if(y===o)y.classList.add('bad')});
+  $('qfb').className='fb '+(ok?'ok':'bad');$('qfb').textContent=ok?'Correct!':'The answer was: '+label(x.a[0]);
+  $('qwhy').innerHTML=`<div class="why">${esc(x.why)}</div>`;
+  $('qnext').hidden=false;$('qnext').focus()};
+ $('qnext').onclick=()=>{Q.n++;drawQ()};
+}
+prog();render();
+}
+</script>
+</body>
+</html>

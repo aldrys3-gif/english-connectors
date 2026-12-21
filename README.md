@@ -1,22 +1,40 @@
-# 50 English connectors
+# English practice apps
 
-Single-page web app to practise 50 essential English connectors (linking words).
+Small web apps to practise English. Nothing to install: open the links in any browser (desktop or mobile). Hosted with GitHub Pages from the `main` branch, so every change pushed to `main` goes live in a minute or two.
 
-## ▶ Try it online
+## ▶ Try them online
 
-**https://aldrys3-gif.github.io/english-connectors/**
+| App | Link |
+|---|---|
+| 50 English connectors | **https://aldrys3-gif.github.io/english-connectors/** |
+| Grammar practice | **https://aldrys3-gif.github.io/english-connectors/grammar/** |
 
-Open the link in any browser (desktop or mobile). Nothing to install. It's hosted with GitHub Pages from the `main` branch, so every change pushed to `main` goes live in a minute or two.
+## 50 English connectors (`/`)
 
 - Each connector: short English tip, 2 examples, 2 fill-in-the-blank exercises.
 - Mixed practice: 10-question multiple-choice quiz.
+
+## Grammar practice (`/grammar/`)
+
+Topics so far:
+
+1. Past Simple: regular verbs (-ed), spelling, -ed pronunciation, irregular verbs, negatives and questions.
+2. Articles: a / an / the / no article.
+3. Verb patterns: to + verb, verb + -ing, after prepositions and modal verbs.
+
+Each topic has rules with examples, common mistakes (✗ / ✓), and practice exercises (fill in the blank and multiple choice). Includes a mixed quiz across all topics.
+
+## Common features
+
 - Optional **Spanish help** switch (floating button) with translations and explanations.
 - Progress saved in the browser (localStorage).
 
-## Run it locally
+## Run locally
 
-No build step: open `index.html` in a browser, or serve it with any static server:
+No build step. From the repository folder:
 
 ```bash
 python3 -m http.server 8080
 ```
+
+Then open http://localhost:8080/ and http://localhost:8080/grammar/
